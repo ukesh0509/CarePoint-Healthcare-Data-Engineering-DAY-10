@@ -1,0 +1,259 @@
+{
+  "data_dir": "data/cleaned",
+  "raw_dir": "data/raw",
+  "upstream_report": "reports/cleaning_summary.csv",
+  "stage_database": "CarePoint_Member3_Stage",
+  "load_mode": "full",
+  "batch_id": "CAREPOINT_M3_BASELINE",
+  "thresholds": {
+    "max_key_conflicts": 0,
+    "max_missing_references": 0
+  },
+  "datasets": {
+    "department_master": {
+      "file": "department_master.csv",
+      "key": [
+        "department_id"
+      ],
+      "columns": [
+        "department_id",
+        "department_name",
+        "department_type",
+        "active_flag",
+        "dq_warnings",
+        "record_classification",
+        "batch_id"
+      ],
+      "version": null,
+      "secondary_key": null,
+      "expected_rows": 18
+    },
+    "patient_master": {
+      "file": "patient_master.csv",
+      "key": [
+        "patient_id"
+      ],
+      "columns": [
+        "patient_id",
+        "source_system",
+        "canonical_patient_key",
+        "name_token",
+        "dob",
+        "gender_code",
+        "phone_token",
+        "city",
+        "registration_date",
+        "updated_at",
+        "dq_warnings",
+        "record_classification",
+        "batch_id"
+      ],
+      "version": "updated_at",
+      "secondary_key": null,
+      "expected_rows": 5222
+    },
+    "patient_cross_reference": {
+      "file": "patient_cross_reference.csv",
+      "key": [
+        "source_system",
+        "source_patient_id"
+      ],
+      "columns": [
+        "source_system",
+        "source_patient_id",
+        "canonical_patient_key",
+        "match_status",
+        "match_rule",
+        "confidence_level",
+        "exception_reason",
+        "name_token",
+        "dob",
+        "gender_code",
+        "phone_token",
+        "batch_id",
+        "processing_timestamp"
+      ],
+      "version": null,
+      "secondary_key": null,
+      "expected_rows": 5335
+    },
+    "appointments": {
+      "file": "appointments.csv",
+      "key": [
+        "appointment_id"
+      ],
+      "columns": [
+        "appointment_id",
+        "patient_id",
+        "department_id",
+        "doctor_id",
+        "appointment_datetime",
+        "status",
+        "source_system",
+        "updated_at",
+        "dq_warnings",
+        "record_classification",
+        "batch_id"
+      ],
+      "version": "updated_at",
+      "secondary_key": null,
+      "expected_rows": 8250
+    },
+    "visits": {
+      "file": "visits.csv",
+      "key": [
+        "visit_id"
+      ],
+      "columns": [
+        "visit_id",
+        "appointment_id",
+        "patient_id",
+        "department_id",
+        "checkin_time",
+        "consultation_start",
+        "consultation_end",
+        "visit_status",
+        "source_system",
+        "updated_at",
+        "dq_warnings",
+        "record_classification",
+        "batch_id"
+      ],
+      "version": "updated_at",
+      "secondary_key": null,
+      "expected_rows": 6189
+    },
+    "lab_orders": {
+      "file": "lab_orders.csv",
+      "key": [
+        "lab_order_id"
+      ],
+      "columns": [
+        "lab_order_id",
+        "visit_id",
+        "test_code",
+        "ordered_at",
+        "sample_collected_at",
+        "result_ready_at",
+        "lab_status",
+        "updated_at",
+        "dq_warnings",
+        "record_classification",
+        "batch_id"
+      ],
+      "version": "updated_at",
+      "secondary_key": null,
+      "expected_rows": 5141
+    },
+    "prescriptions": {
+      "file": "prescriptions.csv",
+      "key": [
+        "prescription_id"
+      ],
+      "columns": [
+        "prescription_id",
+        "visit_id",
+        "medicine_code",
+        "prescribed_quantity",
+        "prescribed_at",
+        "prescription_status",
+        "updated_at",
+        "dq_warnings",
+        "record_classification",
+        "batch_id"
+      ],
+      "version": "updated_at",
+      "secondary_key": null,
+      "expected_rows": 5132
+    },
+    "pharmacy_dispensing": {
+      "file": "pharmacy_dispensing.csv",
+      "key": [
+        "dispense_id"
+      ],
+      "columns": [
+        "dispense_id",
+        "prescription_id",
+        "medicine_code",
+        "dispensed_quantity",
+        "dispensed_at",
+        "dispense_status",
+        "updated_at",
+        "dq_warnings",
+        "record_classification",
+        "batch_id"
+      ],
+      "version": "updated_at",
+      "secondary_key": null,
+      "expected_rows": 4128
+    },
+    "admissions_discharge": {
+      "file": "admissions_discharge.csv",
+      "key": [
+        "admission_id"
+      ],
+      "columns": [
+        "admission_id",
+        "patient_id",
+        "visit_id",
+        "ward_id",
+        "admitted_at",
+        "discharged_at",
+        "discharge_status",
+        "updated_at",
+        "dq_warnings",
+        "record_classification",
+        "batch_id"
+      ],
+      "version": "updated_at",
+      "secondary_key": null,
+      "expected_rows": 1084
+    },
+    "bills": {
+      "file": "bills.csv",
+      "key": [
+        "bill_id"
+      ],
+      "columns": [
+        "bill_id",
+        "visit_id",
+        "bill_date",
+        "consultation_charge",
+        "lab_charge",
+        "pharmacy_charge",
+        "discount",
+        "net_amount",
+        "bill_status",
+        "updated_at",
+        "dq_warnings",
+        "record_classification",
+        "batch_id"
+      ],
+      "version": "updated_at",
+      "secondary_key": null,
+      "expected_rows": 5139
+    },
+    "payments": {
+      "file": "payments.csv",
+      "key": [
+        "payment_id"
+      ],
+      "columns": [
+        "payment_id",
+        "bill_id",
+        "payment_datetime",
+        "amount",
+        "payment_mode",
+        "payment_status",
+        "transaction_reference",
+        "updated_at",
+        "dq_warnings",
+        "record_classification",
+        "batch_id"
+      ],
+      "version": "updated_at",
+      "secondary_key": "transaction_reference",
+      "expected_rows": 5194
+    }
+  }
+}

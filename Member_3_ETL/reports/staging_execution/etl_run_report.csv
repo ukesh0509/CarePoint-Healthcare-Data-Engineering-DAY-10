@@ -1,0 +1,8 @@
+run_id,batch_id,status,rows_read,inserted,updated,duplicate,stale,rejected
+496b44a0-8923-42d4-bcf0-5712f4b20e89,m3-controlled-failure,FAILED,45638,0,0,0,0,0
+78f3def6-e99a-4482-bd47-0eaf3ca44e91,CAREPOINT_M3_BASELINE,SUCCESS,50832,50832,0,0,0,0
+5b8c0413-d11d-4fbf-85fa-5619c3f14eda,m3-baseline-replay,SUCCESS,50832,0,0,50832,0,0
+e20554e7-b213-4989-b526-15f5aed137a1,m3-incremental,SUCCESS,2,0,2,0,0,0
+c43c9bac-147d-4e2c-ba49-c7abff2185c2,m3-incremental-replay,SUCCESS,2,0,0,2,0,0
+4c261d57-fb77-47e8-8993-173827e2b95b,m3-payment-file-replay,SUCCESS,5194,0,0,5194,0,0
+1a94c16e-59c6-491f-bcaa-ab6357059dd8,m3-old-snapshot-replay,SUCCESS,10280,0,0,10278,2,0

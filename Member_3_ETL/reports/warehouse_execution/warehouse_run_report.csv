@@ -1,0 +1,9 @@
+label,batch_id,mode,status,rows_read,inserted,updated,duplicate,stale,rejected
+central_full,m3_central_full_10e734f6e094,FULL,SUCCESS,50832,50832,0,0,0,0
+central_replay,m3_central_replay_aedb388e34e0,FULL,SUCCESS,50832,0,0,50832,0,0
+demo_failure,m3_demo_failure_5c453ef08ce7,FULL,FAILED,50832,0,0,0,0,0
+demo_full,m3_demo_full_8597ef80315e,FULL,SUCCESS,50832,50832,0,0,0,0
+demo_incremental,m3_demo_incremental_e252afef32d3,INCREMENTAL,SUCCESS,2,0,2,0,0,0
+demo_incremental_replay,m3_demo_incremental_replay_7c64cb05db9a,INCREMENTAL,SUCCESS,2,0,0,2,0,0
+demo_payment_replay,m3_demo_payment_replay_88419978e2ed,INCREMENTAL,SUCCESS,5194,0,0,5194,0,0
+demo_stale_replay,m3_demo_stale_replay_5f8e7107777e,INCREMENTAL,SUCCESS,10280,0,0,10278,2,0
