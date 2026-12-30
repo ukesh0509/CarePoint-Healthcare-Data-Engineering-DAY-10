@@ -1,0 +1,60 @@
+=== QUARANTINE CLASSIFICATION COUNTS ===
+record_classification
+QUARANTINED    1554
+REJECTED        653
+UNRESOLVED       86
+
+=== QUARANTINE VALIDATION RULE COUNTS ===
+validation_rule
+RULE_EXACT_DUP                   521
+RULE_DUP_BK_CONFLICT             166
+RULE_INVALID_FK_VISIT            151
+RULE_INVALID_CHRONOLOGY          139
+RULE_NULL_FK                     136
+RULE_INVALID_STATUS              131
+RULE_INVALID_FK_PATIENT          120
+RULE_INVALID_DATETIME            108
+RULE_NULL_PK                      97
+RULE_BILL_TOTAL_MISMATCH          90
+RULE_INVALID_QUANTITY             78
+RULE_INVALID_FK_DEPARTMENT        65
+RULE_UNKNOWN_MEDICINE             48
+RULE_INVALID_FK_APPOINTMENT       45
+RULE_ORPHAN_PAYMENT               45
+RULE_INVALID_FK_PRESCRIPTION      42
+RULE_MEDICINE_MISMATCH            38
+RULE_SAME_SOURCE_ID_CONFLICT      36
+RULE_SUPERSEDED_BILL_REVISION     35
+RULE_INVALID_AMOUNT               35
+RULE_UNCERTAIN_PARTIAL            30
+RULE_INVALID_DATE                 29
+RULE_DUP_TRANSACTION_REF          28
+RULE_NEGATIVE_FINANCIAL_VALUE     23
+RULE_COLLISION_GUARD              20
+RULE_INVALID_GENDER               15
+RULE_DISCOUNT_EXCEEDS_GROSS       12
+RULE_INVALID_STAY_DURATION         8
+RULE_INVALID_DOB_RANGE             2
+
+=== SAMPLE QUARANTINE RECORDS ===
+   source_dataset  raw_row_num  original_source_id record_classification                                                                        rejection_reason              validation_rule                batch_id processing_timestamp
+department_master           20              DEP001              REJECTED                                                          Exact duplicate department row               RULE_EXACT_DUP BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master          214 EMERG_SYS|PAT000213            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master          363  BILL_SYS|PAT000362            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master          640   OPD_SYS|PAT000639            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master          815 EMERG_SYS|PAT000814            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master          835   IPD_SYS|PAT000834            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master          875  BILL_SYS|PAT000874            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         1317   OPD_SYS|PAT001316            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         2220 EMERG_SYS|PAT002219            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         2401 EMERG_SYS|PAT002400            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         2474   OPD_SYS|PAT002473            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         2968 EMERG_SYS|PAT002967            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         3480   IPD_SYS|PAT003479            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         4090  BILL_SYS|PAT004089            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         4104  BILL_SYS|PAT004103            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         4565   IPD_SYS|PAT004564            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         4749 EMERG_SYS|PAT004748            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         4930   IPD_SYS|PAT004929            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         4956  BILL_SYS|PAT004955            UNRESOLVED Conflicting identity attributes under same (source_system, patient_id); review required RULE_SAME_SOURCE_ID_CONFLICT BATCH_2026_12_30_M1_001  2026-12-30 18:21:49
+   patient_master         5022   OPD_SYS|PAT005021           QUARANTINED                updated_at (2026-08-10 10:00:00) precedes registration_date (2026-08-20)      RULE_INVALID_CHRONOLOGY BATCH_2026_12_30_M1_001  2026-12-30 18:21:49

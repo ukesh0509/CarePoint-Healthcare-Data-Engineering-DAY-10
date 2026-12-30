@@ -1,0 +1,13 @@
+flowchart LR
+    A["config/member1_config.yaml\nSeed: 20261210 | Batch Config"] --> B["src/data_generator.py\nSynthetic PII-Free Generator"]
+    B --> C["data/raw/\n10 Raw Source CSVs\n(SHA-256 Verified Immutable)"]
+    C --> D["src/profiling.py\nRead-Only Source Profiling\n& Anomaly Discovery"]
+    D --> E["reports/ Discovery Outputs\nsource_profile*.csv\nduplicate_report.csv\nnull_analysis.csv\ninvalid_reference_report.csv\nsource_to_target_mapping.csv\ndata_dictionary.csv"]
+    C --> F["src/patient_identity.py\nDeterministic MDM Resolution\n& Collision Guard (Card 13)"]
+    F --> G["patient_cross_reference.csv\nidentity_match_report.csv\nidentity_exceptions.csv\nidentity_resolution_summary.csv"]
+    C --> H["src/cleaning.py\nStandardisation, DQ Rules\n& 5-Bucket Classification"]
+    F --> H
+    H --> I["data/cleaned/\n10 Clean CSVs + patient_cross_reference.csv"]
+    H --> J["data/quarantine/\nPer-Source Quarantine CSVs\n+ all_quarantined_records.csv"]
+    H --> K["reports/cleaning_summary.csv\nreports/validation_scorecard.csv"]
+    I --> L["Downstream Team Handoff\nMember 2 MySQL Warehouse\nMember 3 ETL | Member 4 Analytics"]

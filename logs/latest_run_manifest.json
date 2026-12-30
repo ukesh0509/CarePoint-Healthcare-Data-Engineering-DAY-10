@@ -1,0 +1,72 @@
+{
+  "batch_id": "BATCH_2026_12_30_M1_001",
+  "random_seed": 20261210,
+  "started_at_utc": "2026-12-30 18:21:28",
+  "finished_at_utc": "2026-12-30 18:22:13",
+  "status": "SUCCESS",
+  "raw_counts": {
+    "department_master": 19,
+    "patient_master": 5448,
+    "appointments": 8540,
+    "visits": 6500,
+    "lab_orders": 5384,
+    "prescriptions": 5389,
+    "pharmacy_dispensing": 4375,
+    "bills": 5450,
+    "payments": 5450,
+    "admissions_discharge": 1235
+  },
+  "raw_files_unchanged_sha256": true,
+  "detected_source_issues": {
+    "total_raw_rows": 47790,
+    "total_null_cells": 4583,
+    "duplicate_business_key_rows": 740,
+    "invalid_date_timestamp_count": 137,
+    "invalid_status_count": 146,
+    "potential_fk_violations": 690,
+    "suspicious_financial_or_qty_rows": 238
+  },
+  "cleaning_totals": {
+    "dataset": "ALL_DATASETS_TOTAL",
+    "batch_id": "BATCH_2026_12_30_M1_001",
+    "total_input_rows": 47790,
+    "accepted_rows": 36502,
+    "corrected_rows": 8995,
+    "cleaned_output_rows": 45497,
+    "quarantined_rows": 1554,
+    "unresolved_rows": 86,
+    "rejected_rows": 653,
+    "total_excluded_rows": 2293,
+    "reconciles_100pct": true,
+    "processing_timestamp": "2026-12-30 18:21:49"
+  },
+  "identity_summary": {
+    "raw_patient_rows_read": 5448,
+    "null_source_patient_id_rows": 15,
+    "exact_duplicate_rows_consolidated": 80,
+    "distinct_canonical_patient_keys": 5207,
+    "primary_unique_xref_records": 5207,
+    "matched_cross_system_duplicates": 60,
+    "name_only_pairs_kept_separate": 27,
+    "uncertain_partial_matches_unresolved": 30,
+    "cross_system_id_collisions_blocked": 20,
+    "same_source_id_conflicts_blocked": 18,
+    "total_identity_exception_rows": 101,
+    "batch_id": "BATCH_2026_12_30_M1_001"
+  },
+  "reports_generated": [
+    "source_profile.csv",
+    "source_profile_summary.csv",
+    "duplicate_report.csv",
+    "null_analysis.csv",
+    "invalid_reference_report.csv",
+    "identity_match_report.csv",
+    "identity_exceptions.csv",
+    "identity_resolution_summary.csv",
+    "patient_cross_reference.csv",
+    "cleaning_summary.csv",
+    "validation_scorecard.csv",
+    "source_to_target_mapping.csv",
+    "data_dictionary.csv"
+  ]
+}
