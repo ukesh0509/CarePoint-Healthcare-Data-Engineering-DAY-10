@@ -1,0 +1,11 @@
+2026-12-31 00:41:07,879 | INFO | WAREHOUSE CONTRACT PASS: 50832 staged source rows + 60 derived doctors = 50892 warehouse rows
+2026-12-31 00:41:28,833 | INFO | central_full SUCCESS: rows_read=50832 inserted=50832 updated=0 duplicate=0 stale=0
+2026-12-31 00:41:32,375 | INFO | central_replay SUCCESS: rows_read=50832 inserted=0 updated=0 duplicate=50832 stale=0
+2026-12-31 00:41:51,562 | INFO | demo_failure FAILED: rows_read=50832 inserted=0 updated=0 duplicate=0 stale=0
+2026-12-31 00:42:02,835 | INFO | demo_full SUCCESS: rows_read=50832 inserted=50832 updated=0 duplicate=0 stale=0
+2026-12-31 00:42:04,290 | INFO | demo_incremental SUCCESS: rows_read=2 inserted=0 updated=2 duplicate=0 stale=0
+2026-12-31 00:42:04,734 | INFO | demo_incremental_replay SUCCESS: rows_read=2 inserted=0 updated=0 duplicate=2 stale=0
+2026-12-31 00:42:05,155 | INFO | demo_payment_replay SUCCESS: rows_read=5194 inserted=0 updated=0 duplicate=5194 stale=0
+2026-12-31 00:42:05,705 | INFO | demo_stale_replay SUCCESS: rows_read=10280 inserted=0 updated=0 duplicate=10278 stale=2
+2026-12-31 00:42:06,591 | INFO | WAREHOUSE INTEGRATION PASS: {'table_counts': {'Department': 18, 'Patient': 5222, 'Patient_Cross_Reference': 5335, 'Appointment': 8250, 'Visit': 6189, 'Lab_Order': 5141, 'Prescription': 5132, 'Pharmacy_Dispensing': 4128, 'Admission': 1084, 'Bill': 5139, 'Payment': 5194, 'Doctor': 60}, 'canonical_patients': 5162, 'unresolved_xref': 68, 'successful_payment_amount': '14168268.97', 'bill_net_total': '15208668.03'}
+2026-12-31 00:42:06,592 | INFO | CENTRAL BASELINE UNCHANGED; isolated rollback, incremental, duplicate and stale replay checks PASS

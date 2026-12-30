@@ -1,0 +1,8 @@
+2026-12-31 00:30:01,587 | INFO | PREFLIGHT PASS: 45497 business rows, 50832 staging rows (including xref), 5162 canonical patients
+2026-12-31 00:30:01,587 | INFO | SOURCE RECONCILIATION: {'raw_rows': 47790, 'cleaned_rows': 45497, 'excluded_rows': 2293}
+2026-12-31 00:30:16,086 | INFO | PARTIAL FAILURE PASS: billing failure rolled back all attempted tables; committed rows=0
+2026-12-31 00:30:24,356 | INFO | FULL LOAD PASS: {'rows_read': 50832, 'inserted': 50832, 'updated': 0, 'duplicate': 0, 'stale': 0, 'rejected': 0}
+2026-12-31 00:30:27,341 | INFO | BASELINE REPLAY PASS: {'rows_read': 50832, 'inserted': 0, 'updated': 0, 'duplicate': 50832, 'stale': 0, 'rejected': 0}
+2026-12-31 00:30:27,728 | INFO | INCREMENTAL PASS: 1 late lab result and 1 bill correction
+2026-12-31 00:30:28,327 | INFO | PAYMENT FILE REPLAY PASS: 5194 duplicate records, unchanged successful payment amount 14168268.97
+2026-12-31 00:30:29,177 | INFO | MEMBER 3 STAGING DEMO PASS: 50832 staged rows; source files unchanged
