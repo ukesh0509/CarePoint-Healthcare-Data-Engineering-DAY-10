@@ -1,0 +1,20 @@
+department_id,department_name,department_type,active_flag
+DEP001,General Medicine OPD,OPD,yes
+DEP002,Cardiology OPD,OPD,Y
+DEP003,Orthopedics OPD,OPD,Y
+DEP004,Pediatrics OPD,OPD,Y
+DEP005,Neurology OPD,OPD,Y
+DEP006,Dermatology OPD,OPD,Y
+DEP007,General Surgery IPD,IPD,Y
+DEP008,Cardiology IPD,IPD,Y
+DEP009,Obstetrics & Gynecology IPD,IPD,Y
+DEP010,Intensive Care Unit,IPD,Y
+DEP011,Emergency & Trauma,EMERGENCY,Y
+DEP012,Diagnostic Laboratory,DIAGNOSTICS,Y
+DEP013,Radiology & Imaging,DIAGNOSTICS,Y
+DEP014,Central Pharmacy,PHARMACY,Y
+DEP015,Revenue & Billing,BILLING,Y
+DEP016,Oncology OPD,OPD,Y
+DEP017,Legacy ENT Annex,OPD,inactive
+DEP018,Decommissioned Fever Clinic,EMERGENCY,N
+DEP001,General Medicine OPD,OPD,yes
