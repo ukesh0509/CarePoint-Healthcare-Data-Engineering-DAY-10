@@ -1,0 +1,8 @@
+Pytest execution verified via genuine screenshot 11_pytest_execution.png.
+Result: 20 passed in 91.79s (0:01:31) | 0 failed | 0 skipped
+Config: pytest.ini (pythonpath=., testpaths=tests, addopts=-v)
+Suites:
+  - tests/test_data_generator.py (5 passed)
+  - tests/test_profiling.py (5 passed)
+  - tests/test_cleaning.py (6 passed)
+  - tests/test_patient_identity.py (4 passed)

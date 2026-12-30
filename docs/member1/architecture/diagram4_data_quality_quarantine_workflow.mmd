@@ -1,0 +1,12 @@
+flowchart LR
+    IN["Incoming Raw Records\n(10 CSV Datasets)"] --> R1["PK & Duplicate Rules\nRULE_NULL_PK\nRULE_EXACT_DUP\nRULE_SUPERSEDED_BILL_REVISION"]
+    R1 -- Fail --> REJ["REJECTED\nStored in data/quarantine/"]
+    R1 -- Pass --> R2["Identity Resolution Rules\nRULE_COLLISION_GUARD\nRULE_SAME_SOURCE_ID_CONFLICT\nRULE_UNCERTAIN_PARTIAL"]
+    R2 -- Conflict / Uncertain --> UNR["UNRESOLVED\nStored in data/quarantine/\n+ identity_exceptions.csv"]
+    R2 -- Pass --> R3["Critical Validation Rules\nFK Integrity | Chronology (Card 19)\nMed Mismatch (Card 16) | Bill Total\nPositive Amt | Valid Status/Date"]
+    R3 -- Fail --> QUA["QUARANTINED\nStored in data/quarantine/\nwith Reason, Rule, Batch ID, Timestamp"]
+    R3 -- Pass --> R4{"Deterministic\nStandardisation Applied?"}
+    R4 -- Yes --> COR["CORRECTED\nStored in data/cleaned/"]
+    R4 -- No --> ACC["ACCEPTED\nStored in data/cleaned/"]
+    ACC & COR -.-> WARN["Overlapping Warning Flags (Non-Blocking)\nLATE_ARRIVAL | LATE_LAB_RESULT\nPARTIAL_DISPENSING | EXCESS_DISPENSING\nINACTIVE_DEPARTMENT_REF | MISSING_OPTIONAL_*"]
+    REJ & UNR & QUA & COR & ACC --> SC["reports/cleaning_summary.csv\nreports/validation_scorecard.csv\n(100% Reconciled Total)"]
