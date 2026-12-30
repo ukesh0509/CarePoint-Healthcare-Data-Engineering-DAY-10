@@ -1,0 +1,24 @@
+source_dataset,source_column,referenced_dataset,issue_type,violation_count,total_rows,violation_pct,sample_values
+appointments,patient_id,patient_master,NULL_FOREIGN_KEY,20,8540,0.234,row:8001=NULL|row:8005=NULL|row:8040=NULL
+appointments,patient_id,patient_master,INVALID_FOREIGN_KEY,55,8540,0.644,row:8010=PAT999784|row:8030=PAT999791|row:8044=PAT999852|row:8046=PAT999225|row:8048=PAT999805
+appointments,department_id,department_master,INVALID_FOREIGN_KEY,35,8540,0.41,row:8016=DEP888|row:8027=DEP777|row:8028=DEP999|row:8033=DEP777|row:8035=DEP999
+appointments,department_id,department_master,INACTIVE_DEPARTMENT_REF,30,8540,0.351,DEP017|DEP018
+visits,appointment_id,appointments,INVALID_FOREIGN_KEY,45,6500,0.692,row:6055=APT999989|row:6056=APT999462|row:6057=APT999287|row:6059=APT999802|row:6067=APT999360
+visits,patient_id,patient_master,INVALID_FOREIGN_KEY,45,6500,0.692,row:6045=PAT998855|row:6052=PAT998508|row:6063=PAT998858|row:6072=PAT998969|row:6082=PAT998200
+visits,department_id,department_master,INVALID_FOREIGN_KEY,30,6500,0.462,row:6050=DEP999|row:6074=DEP999|row:6080=DEP888|row:6087=DEP999|row:6095=DEP999
+lab_orders,visit_id,visits,NULL_FOREIGN_KEY,35,5384,0.65,row:4852=NULL|row:4858=NULL|row:4865=NULL
+lab_orders,visit_id,visits,INVALID_FOREIGN_KEY,45,5384,0.836,row:4851=VIS999503|row:4854=VIS999357|row:4878=VIS999211|row:4898=VIS999327|row:4901=VIS999215
+prescriptions,visit_id,visits,NULL_FOREIGN_KEY,18,5389,0.334,row:5003=NULL|row:5028=NULL|row:5049=NULL
+prescriptions,visit_id,visits,INVALID_FOREIGN_KEY,42,5389,0.779,row:5004=VIS998224|row:5010=VIS998873|row:5029=VIS998734|row:5031=VIS998354|row:5043=VIS998819
+pharmacy_dispensing,prescription_id,prescriptions,NULL_FOREIGN_KEY,15,4375,0.343,row:3890=NULL|row:3903=NULL|row:3929=NULL
+pharmacy_dispensing,prescription_id,prescriptions,INVALID_FOREIGN_KEY,42,4375,0.96,row:3841=RX999957|row:3846=RX999482|row:3855=RX999881|row:3875=RX999128|row:3882=RX999957
+bills,visit_id,visits,NULL_FOREIGN_KEY,15,5450,0.275,row:5052=NULL|row:5065=NULL|row:5078=NULL
+bills,visit_id,visits,INVALID_FOREIGN_KEY,40,5450,0.734,row:5074=VIS997351|row:5079=VIS997475|row:5081=VIS997991|row:5098=VIS997774|row:5103=VIS997382
+payments,bill_id,bills,NULL_FOREIGN_KEY,15,5450,0.275,row:5115=NULL|row:5140=NULL|row:5150=NULL
+payments,bill_id,bills,INVALID_FOREIGN_KEY,45,5450,0.826,row:5114=BILL999648|row:5119=BILL999164|row:5120=BILL999911|row:5121=BILL999460|row:5125=BILL999783
+admissions_discharge,patient_id,patient_master,INVALID_FOREIGN_KEY,20,1235,1.619,row:1044=PAT996452|row:1060=PAT996864|row:1071=PAT996339|row:1077=PAT996137|row:1079=PAT996447
+admissions_discharge,visit_id,visits,NULL_FOREIGN_KEY,18,1235,1.457,row:1041=NULL|row:1045=NULL|row:1050=NULL
+admissions_discharge,visit_id,visits,INVALID_FOREIGN_KEY,24,1235,1.943,row:1042=VIS996999|row:1055=VIS996354|row:1056=VIS996982|row:1061=VIS996571|row:1083=VIS996968
+prescriptions,medicine_code,medicine_vocabulary,UNKNOWN_MEDICINE_CODE,28,5389,0.52,MED999|BADMED|UNKMED
+pharmacy_dispensing,medicine_code,medicine_vocabulary,UNKNOWN_MEDICINE_CODE,20,4375,0.457,MED999|BADMED|UNKMED
+pharmacy_dispensing,medicine_code,prescriptions.medicine_code,MEDICINE_CODE_MISMATCH,38,4375,0.869,dispensed_med != prescribed_med

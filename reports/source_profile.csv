@@ -1,0 +1,80 @@
+dataset_name,column_name,row_count,column_count,raw_dtype,inferred_type,null_count,null_pct,distinct_count,sample_values
+department_master,department_id,19,4,str,IDENTIFIER,0,0.0,18,DEP001 | DEP002 | DEP003
+department_master,department_name,19,4,str,STRING,0,0.0,18,General Medicine OPD | Cardiology OPD | Orthopedics OPD
+department_master,department_type,19,4,str,STRING,0,0.0,6,OPD | OPD | OPD
+department_master,active_flag,19,4,str,FLAG,0,0.0,4,yes | Y | Y
+patient_master,patient_id,5448,9,str,IDENTIFIER,15,0.275,5325,PAT000001 | PAT000002 | PAT000003
+patient_master,source_system,5448,9,str,STRING,0,0.0,4,EMERG_SYS | EMERG_SYS | BILL_SYS
+patient_master,name_token,5448,9,str,IDENTIFIER,0,0.0,5251,NAME_247A8B | NAME_E767A1 | NAME_CD7509
+patient_master,dob,5448,9,str,DATE,130,2.386,4733,1975-08-08 | 1941-06-18 | 1948-10-02
+patient_master,gender_code,5448,9,str,STRING,104,1.909,15,M | F | M
+patient_master,phone_token,5448,9,str,IDENTIFIER,171,3.139,5119,PHONE_TOKEN_00001 | PHONE_TOKEN_00003 | PHONE_TOKEN_00004
+patient_master,city,5448,9,str,STRING,131,2.405,8,Hyderabad | Hyderabad | Bengaluru
+patient_master,registration_date,5448,9,str,DATE,0,0.0,553,2026-06-11 | 2026-09-03 | 2026-04-06
+patient_master,updated_at,5448,9,str,DATETIME,0,0.0,5305,2026-10-09 20:56:20 | 2026-10-06 02:43:26 | 2026-10-04 17:55:11
+appointments,appointment_id,8540,8,str,IDENTIFIER,15,0.176,8400,APT000001 | APT000002 | APT000003
+appointments,patient_id,8540,8,str,IDENTIFIER,20,0.234,4210,PAT000367 | PAT004521 | PAT002858
+appointments,department_id,8540,8,str,IDENTIFIER,0,0.0,31,DEP007 | DEP002 | DEP006
+appointments,doctor_id,8540,8,str,IDENTIFIER,0,0.0,60,DOC019 | DOC029 | DOC038
+appointments,appointment_datetime,8540,8,str,DATETIME,0,0.0,8399,2026-08-17 03:51:24 | 2026-05-31 19:40:35 | 2026-09-07 20:53:16
+appointments,status,8540,8,str,STRING,0,0.0,20,COMPLETED | NO_SHOW | NO_SHOW
+appointments,source_system,8540,8,str,STRING,0,0.0,3,IPD_SYS | OPD_SYS | OPD_SYS
+appointments,updated_at,8540,8,str,DATETIME,0,0.0,8431,2026-12-26 02:46:58 | 2026-09-07 19:32:04 | 2026-11-19 18:37:56
+visits,visit_id,6500,10,str,IDENTIFIER,12,0.185,6400,VIS000001 | VIS000002 | VIS000003
+visits,appointment_id,6500,10,str,IDENTIFIER,1597,24.569,4853,APT003884 | APT000934 | APT000621
+visits,patient_id,6500,10,str,IDENTIFIER,0,0.0,3684,PAT003490 | PAT002740 | PAT003701
+visits,department_id,6500,10,str,IDENTIFIER,0,0.0,16,DEP005 | DEP008 | DEP004
+visits,checkin_time,6500,10,str,DATETIME,0,0.0,6344,2026-03-03 14:12:15 | 2026-10-31 02:54:33 | 2026-11-21 18:01:35
+visits,consultation_start,6500,10,str,STRING,638,9.815,5733,2026-03-03 14:20:15 | 2026-10-31 03:39:33 | 2026-11-21 18:32:35
+visits,consultation_end,6500,10,str,STRING,1030,15.846,5341,2026-03-03 14:39:15 | 2026-10-31 03:52:33 | 2026-11-21 18:54:35
+visits,visit_status,6500,10,str,STRING,0,0.0,16,COMPLETED | COMPLETED | COMPLETE
+visits,source_system,6500,10,str,STRING,0,0.0,3,OPD_SYS | IPD_SYS | OPD_SYS
+visits,updated_at,6500,10,str,DATETIME,0,0.0,6427,2026-03-03 17:18:15 | 2026-10-31 06:11:33 | 2026-11-21 21:12:35
+lab_orders,lab_order_id,5384,8,str,IDENTIFIER,10,0.186,5300,LAB000001 | LAB000002 | LAB000003
+lab_orders,visit_id,5384,8,str,IDENTIFIER,35,0.65,3554,VIS005257 | VIS005136 | VIS001566
+lab_orders,test_code,5384,8,str,IDENTIFIER,0,0.0,15,LAB_LIPID | LAB_LFT | LAB_TSH
+lab_orders,ordered_at,5384,8,str,DATETIME,0,0.0,5056,2026-01-22 09:47:23 | 2026-04-03 11:46:21 | 2026-09-26 00:16:11
+lab_orders,sample_collected_at,5384,8,str,DATETIME,10,0.186,5084,2026-01-22 10:21:23 | 2026-04-03 11:57:21 | 2026-09-26 00:51:11
+lab_orders,result_ready_at,5384,8,str,DATETIME,418,7.764,4761,2026-04-03 15:41:21 | 2026-09-26 13:52:11 | 2026-08-12 11:59:49
+lab_orders,lab_status,5384,8,str,STRING,0,0.0,15,PENDING | COMPLETED | COMPLETED
+lab_orders,updated_at,5384,8,str,DATETIME,0,0.0,5204,2026-01-22 10:51:23 | 2026-04-03 15:51:21 | 2026-09-26 14:02:11
+prescriptions,prescription_id,5389,7,str,IDENTIFIER,10,0.186,5300,RX000001 | RX000002 | RX000003
+prescriptions,visit_id,5389,7,str,IDENTIFIER,18,0.334,3586,VIS002391 | VIS005232 | VIS003952
+prescriptions,medicine_code,5389,7,str,IDENTIFIER,0,0.0,33,MED002 | MED003 | MED001
+prescriptions,prescribed_quantity,5389,7,str,INTEGER,0,0.0,13,15 | 60 | 20
+prescriptions,prescribed_at,5389,7,str,DATETIME,0,0.0,5243,2026-11-25 10:41:25 | 2026-09-20 12:19:18 | 2026-01-26 23:50:15
+prescriptions,prescription_status,5389,7,str,STRING,0,0.0,16,ACTIVE | DISPENSED | ACTIVE
+prescriptions,updated_at,5389,7,str,DATETIME,0,0.0,5281,2026-11-25 11:57:25 | 2026-09-20 13:45:18 | 2026-01-27 01:26:15
+pharmacy_dispensing,dispense_id,4375,7,str,IDENTIFIER,10,0.229,4300,DSP000001 | DSP000002 | DSP000003
+pharmacy_dispensing,prescription_id,4375,7,str,IDENTIFIER,15,0.343,4284,RX001427 | RX002117 | RX000281
+pharmacy_dispensing,medicine_code,4375,7,str,IDENTIFIER,0,0.0,32,MED021 | MED006 | MED019
+pharmacy_dispensing,dispensed_quantity,4375,7,str,INTEGER,0,0.0,57,60 | 10 | 15
+pharmacy_dispensing,dispensed_at,4375,7,str,DATETIME,0,0.0,4286,2026-10-26 20:12:55 | 2026-06-02 22:51:54 | 2026-07-05 13:13:27
+pharmacy_dispensing,dispense_status,4375,7,str,STRING,0,0.0,11,DISPENSED | DISPENSED | Dispensed
+pharmacy_dispensing,updated_at,4375,7,str,DATETIME,0,0.0,4294,2026-10-26 20:51:55 | 2026-06-02 23:33:54 | 2026-07-05 13:41:27
+bills,bill_id,5450,10,str,IDENTIFIER,10,0.183,5350,BILL000001 | BILL000002 | BILL000003
+bills,visit_id,5450,10,str,IDENTIFIER,15,0.275,3575,VIS003521 | VIS003899 | VIS002622
+bills,bill_date,5450,10,str,DATE,0,0.0,725,2026-07-01 | 2026-05-06 | 2026-04-20
+bills,consultation_charge,5450,10,str,DECIMAL,0,0.0,5312,2301.86 | 1308.94 | 713.41
+bills,lab_charge,5450,10,str,DECIMAL,0,0.0,1780,0.00 | 0.00 | 1958.81
+bills,pharmacy_charge,5450,10,str,DECIMAL,0,0.0,2674,2683.14 | 0.00 | 0.00
+bills,discount,5450,10,str,DECIMAL,0,0.0,1728,135.58 | 0.00 | 0.00
+bills,net_amount,5450,10,str,DECIMAL,0,0.0,5350,4849.42 | 1308.94 | 2672.22
+bills,bill_status,5450,10,str,STRING,0,0.0,18,PAID | PAID | PAID
+bills,updated_at,5450,10,str,DATETIME,0,0.0,5345,2026-07-01 07:21:57 | 2026-05-06 13:33:36 | 2026-04-20 09:43:13
+payments,payment_id,5450,8,str,IDENTIFIER,10,0.183,5350,PAY000001 | PAY000002 | PAY000003
+payments,bill_id,5450,8,str,IDENTIFIER,15,0.275,5171,BILL000001 | BILL000002 | BILL000003
+payments,payment_datetime,5450,8,str,DATETIME,0,0.0,5277,2026-07-02 02:19:57 | 2026-05-07 19:17:36 | 2026-04-20 06:23:13
+payments,amount,5450,8,str,DECIMAL,0,0.0,5321,2611.40 | 667.62 | 1142.54
+payments,payment_mode,5450,8,str,STRING,0,0.0,13,NET_BANKING | UPI | UPI
+payments,payment_status,5450,8,str,STRING,0,0.0,12,Success | SUCCESS | SUCCESS
+payments,transaction_reference,5450,8,str,IDENTIFIER,0,0.0,5332,TXN00000001 | TXN00000002 | TXN00000003
+payments,updated_at,5450,8,str,DATETIME,0,0.0,5342,2026-07-02 03:05:57 | 2026-05-07 19:40:36 | 2026-04-20 06:36:13
+admissions_discharge,admission_id,1235,8,str,IDENTIFIER,5,0.405,1200,ADM000001 | ADM000002 | ADM000003
+admissions_discharge,patient_id,1235,8,str,IDENTIFIER,0,0.0,877,PAT004902 | PAT002811 | PAT000102
+admissions_discharge,visit_id,1235,8,str,IDENTIFIER,18,1.457,960,VIS000497 | VIS002924 | VIS006100
+admissions_discharge,ward_id,1235,8,str,IDENTIFIER,0,0.0,8,WARD_ICU_2 | WARD_ORTH_1 | WARD_PED_1
+admissions_discharge,admitted_at,1235,8,str,DATETIME,0,0.0,1160,2026-08-04 19:38:12 | 2026-01-10 21:32:51 | 2026-06-23 23:59:43
+admissions_discharge,discharged_at,1235,8,str,DATETIME,121,9.798,1055,2026-08-08 22:38:12 | 2026-01-14 20:32:51 | 2026-06-25 18:59:43
+admissions_discharge,discharge_status,1235,8,str,DECIMAL,0,0.0,15,DISCHARGED | DISCHARGED | DISCHARGED
+admissions_discharge,updated_at,1235,8,str,DATETIME,0,0.0,1186,2026-08-08 23:08:12 | 2026-01-14 21:02:51 | 2026-06-25 19:29:43
