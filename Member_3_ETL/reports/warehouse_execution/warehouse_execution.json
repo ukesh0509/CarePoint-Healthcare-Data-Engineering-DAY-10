@@ -1,0 +1,787 @@
+{
+  "central_baseline": {
+    "table_counts": {
+      "Department": 18,
+      "Patient": 5222,
+      "Patient_Cross_Reference": 5335,
+      "Appointment": 8250,
+      "Visit": 6189,
+      "Lab_Order": 5141,
+      "Prescription": 5132,
+      "Pharmacy_Dispensing": 4128,
+      "Admission": 1084,
+      "Bill": 5139,
+      "Payment": 5194,
+      "Doctor": 60
+    },
+    "canonical_patients": 5162,
+    "unresolved_xref": 68,
+    "successful_payment_amount": "14168268.97",
+    "bill_net_total": "15208668.03"
+  },
+  "central_runs": [
+    {
+      "batch_id": "m3_central_full_10e734f6e094",
+      "label": "central_full",
+      "mode": "FULL",
+      "status": "SUCCESS",
+      "source_metrics": [
+        {
+          "source": "department_master",
+          "rows_read": 18,
+          "inserted": 18,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": null,
+          "source_sha256": "fb3400f03de51bccef1e3d9d2fd7a410cd5d2b79489cd3b2c6be6795f87e174f"
+        },
+        {
+          "source": "patient_master",
+          "rows_read": 5222,
+          "inserted": 5222,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-30 17:36:14",
+          "source_sha256": "23104b0b84cc6ea035bebb6058af11f059526c988a097fbe84092d11c0ef5c29"
+        },
+        {
+          "source": "patient_cross_reference",
+          "rows_read": 5335,
+          "inserted": 5335,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": null,
+          "source_sha256": "1b027b7f974424a7e4879ba544cd84cabe8fb22ddad1787a5a015cbf426686f4"
+        },
+        {
+          "source": "appointments",
+          "rows_read": 8250,
+          "inserted": 8250,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:45:00",
+          "source_sha256": "0676d7961353c80e125e9678ab1357c99d54956b2cdb4bb41637299a1b59fba7"
+        },
+        {
+          "source": "visits",
+          "rows_read": 6189,
+          "inserted": 6189,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:23:00",
+          "source_sha256": "c0fc500859fd2f712e657b2348c75e4361c5d691d6b7c04c5a90396e1cc7e141"
+        },
+        {
+          "source": "lab_orders",
+          "rows_read": 5141,
+          "inserted": 5141,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:55:00",
+          "source_sha256": "2c7a6eda51ce2b446ba42d13964cf6f189c773b77c25e157bb9bf96eadcfb1c4"
+        },
+        {
+          "source": "prescriptions",
+          "rows_read": 5132,
+          "inserted": 5132,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:57:00",
+          "source_sha256": "aa69ee59cd39b85d7d0c91cbc5ee3ea927c2622f428d01de2ac3e63f1552bdb0"
+        },
+        {
+          "source": "pharmacy_dispensing",
+          "rows_read": 4128,
+          "inserted": 4128,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:57:00",
+          "source_sha256": "2f4a5eebb53b3b4da639dc436c74619da78f2b2d4a715ffcd58a7a626e26d696"
+        },
+        {
+          "source": "admissions_discharge",
+          "rows_read": 1084,
+          "inserted": 1084,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 01:02:00",
+          "source_sha256": "0480c22c5c87d96290e592977162ff31b45bf4667d1e3d7b3f0381f4e898edca"
+        },
+        {
+          "source": "bills",
+          "rows_read": 5139,
+          "inserted": 5139,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:52:00",
+          "source_sha256": "c71ed2cda1ec01c3bfb008fa4251446cec5310bde779226db9e87208a11d401c"
+        },
+        {
+          "source": "payments",
+          "rows_read": 5194,
+          "inserted": 5194,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:46:00",
+          "source_sha256": "84250e21d3c1d1b82d4c2e4653a5b52261111cc0360585cc4679a13341dc4921"
+        }
+      ],
+      "error": null,
+      "rows_read": 50832,
+      "inserted": 50832,
+      "updated": 0,
+      "duplicate": 0,
+      "stale": 0,
+      "rejected": 0
+    },
+    {
+      "batch_id": "m3_central_replay_aedb388e34e0",
+      "label": "central_replay",
+      "mode": "FULL",
+      "status": "SUCCESS",
+      "source_metrics": [
+        {
+          "source": "department_master",
+          "rows_read": 18,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 18,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": null,
+          "source_sha256": "fb3400f03de51bccef1e3d9d2fd7a410cd5d2b79489cd3b2c6be6795f87e174f"
+        },
+        {
+          "source": "patient_master",
+          "rows_read": 5222,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 5222,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-30 17:36:14",
+          "source_sha256": "23104b0b84cc6ea035bebb6058af11f059526c988a097fbe84092d11c0ef5c29"
+        },
+        {
+          "source": "patient_cross_reference",
+          "rows_read": 5335,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 5335,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": null,
+          "source_sha256": "1b027b7f974424a7e4879ba544cd84cabe8fb22ddad1787a5a015cbf426686f4"
+        },
+        {
+          "source": "appointments",
+          "rows_read": 8250,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 8250,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:45:00",
+          "source_sha256": "0676d7961353c80e125e9678ab1357c99d54956b2cdb4bb41637299a1b59fba7"
+        },
+        {
+          "source": "visits",
+          "rows_read": 6189,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 6189,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:23:00",
+          "source_sha256": "c0fc500859fd2f712e657b2348c75e4361c5d691d6b7c04c5a90396e1cc7e141"
+        },
+        {
+          "source": "lab_orders",
+          "rows_read": 5141,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 5141,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:55:00",
+          "source_sha256": "2c7a6eda51ce2b446ba42d13964cf6f189c773b77c25e157bb9bf96eadcfb1c4"
+        },
+        {
+          "source": "prescriptions",
+          "rows_read": 5132,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 5132,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:57:00",
+          "source_sha256": "aa69ee59cd39b85d7d0c91cbc5ee3ea927c2622f428d01de2ac3e63f1552bdb0"
+        },
+        {
+          "source": "pharmacy_dispensing",
+          "rows_read": 4128,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 4128,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:57:00",
+          "source_sha256": "2f4a5eebb53b3b4da639dc436c74619da78f2b2d4a715ffcd58a7a626e26d696"
+        },
+        {
+          "source": "admissions_discharge",
+          "rows_read": 1084,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 1084,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 01:02:00",
+          "source_sha256": "0480c22c5c87d96290e592977162ff31b45bf4667d1e3d7b3f0381f4e898edca"
+        },
+        {
+          "source": "bills",
+          "rows_read": 5139,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 5139,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:52:00",
+          "source_sha256": "c71ed2cda1ec01c3bfb008fa4251446cec5310bde779226db9e87208a11d401c"
+        },
+        {
+          "source": "payments",
+          "rows_read": 5194,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 5194,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:46:00",
+          "source_sha256": "84250e21d3c1d1b82d4c2e4653a5b52261111cc0360585cc4679a13341dc4921"
+        }
+      ],
+      "error": null,
+      "rows_read": 50832,
+      "inserted": 0,
+      "updated": 0,
+      "duplicate": 50832,
+      "stale": 0,
+      "rejected": 0
+    }
+  ],
+  "demo_database": "CarePoint_Member3_Warehouse_Demo",
+  "demo_runs": [
+    {
+      "batch_id": "m3_demo_failure_5c453ef08ce7",
+      "label": "demo_failure",
+      "mode": "FULL",
+      "status": "FAILED",
+      "source_metrics": [
+        {
+          "source": "department_master",
+          "rows_read": 18,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": null,
+          "source_sha256": "fb3400f03de51bccef1e3d9d2fd7a410cd5d2b79489cd3b2c6be6795f87e174f"
+        },
+        {
+          "source": "patient_master",
+          "rows_read": 5222,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-30 17:36:14",
+          "source_sha256": "23104b0b84cc6ea035bebb6058af11f059526c988a097fbe84092d11c0ef5c29"
+        },
+        {
+          "source": "patient_cross_reference",
+          "rows_read": 5335,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": null,
+          "source_sha256": "1b027b7f974424a7e4879ba544cd84cabe8fb22ddad1787a5a015cbf426686f4"
+        },
+        {
+          "source": "appointments",
+          "rows_read": 8250,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:45:00",
+          "source_sha256": "0676d7961353c80e125e9678ab1357c99d54956b2cdb4bb41637299a1b59fba7"
+        },
+        {
+          "source": "visits",
+          "rows_read": 6189,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:23:00",
+          "source_sha256": "c0fc500859fd2f712e657b2348c75e4361c5d691d6b7c04c5a90396e1cc7e141"
+        },
+        {
+          "source": "lab_orders",
+          "rows_read": 5141,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:55:00",
+          "source_sha256": "2c7a6eda51ce2b446ba42d13964cf6f189c773b77c25e157bb9bf96eadcfb1c4"
+        },
+        {
+          "source": "prescriptions",
+          "rows_read": 5132,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:57:00",
+          "source_sha256": "aa69ee59cd39b85d7d0c91cbc5ee3ea927c2622f428d01de2ac3e63f1552bdb0"
+        },
+        {
+          "source": "pharmacy_dispensing",
+          "rows_read": 4128,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:57:00",
+          "source_sha256": "2f4a5eebb53b3b4da639dc436c74619da78f2b2d4a715ffcd58a7a626e26d696"
+        },
+        {
+          "source": "admissions_discharge",
+          "rows_read": 1084,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 01:02:00",
+          "source_sha256": "0480c22c5c87d96290e592977162ff31b45bf4667d1e3d7b3f0381f4e898edca"
+        },
+        {
+          "source": "bills",
+          "rows_read": 5139,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:52:00",
+          "source_sha256": "c71ed2cda1ec01c3bfb008fa4251446cec5310bde779226db9e87208a11d401c"
+        },
+        {
+          "source": "payments",
+          "rows_read": 5194,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:46:00",
+          "source_sha256": "84250e21d3c1d1b82d4c2e4653a5b52261111cc0360585cc4679a13341dc4921"
+        }
+      ],
+      "error": "3819 (HY000): Check constraint 'chk_bill_charges' is violated.",
+      "rows_read": 50832,
+      "inserted": 0,
+      "updated": 0,
+      "duplicate": 0,
+      "stale": 0,
+      "rejected": 0
+    },
+    {
+      "batch_id": "m3_demo_full_8597ef80315e",
+      "label": "demo_full",
+      "mode": "FULL",
+      "status": "SUCCESS",
+      "source_metrics": [
+        {
+          "source": "department_master",
+          "rows_read": 18,
+          "inserted": 18,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": null,
+          "source_sha256": "fb3400f03de51bccef1e3d9d2fd7a410cd5d2b79489cd3b2c6be6795f87e174f"
+        },
+        {
+          "source": "patient_master",
+          "rows_read": 5222,
+          "inserted": 5222,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-30 17:36:14",
+          "source_sha256": "23104b0b84cc6ea035bebb6058af11f059526c988a097fbe84092d11c0ef5c29"
+        },
+        {
+          "source": "patient_cross_reference",
+          "rows_read": 5335,
+          "inserted": 5335,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": null,
+          "source_sha256": "1b027b7f974424a7e4879ba544cd84cabe8fb22ddad1787a5a015cbf426686f4"
+        },
+        {
+          "source": "appointments",
+          "rows_read": 8250,
+          "inserted": 8250,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:45:00",
+          "source_sha256": "0676d7961353c80e125e9678ab1357c99d54956b2cdb4bb41637299a1b59fba7"
+        },
+        {
+          "source": "visits",
+          "rows_read": 6189,
+          "inserted": 6189,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:23:00",
+          "source_sha256": "c0fc500859fd2f712e657b2348c75e4361c5d691d6b7c04c5a90396e1cc7e141"
+        },
+        {
+          "source": "lab_orders",
+          "rows_read": 5141,
+          "inserted": 5141,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:55:00",
+          "source_sha256": "2c7a6eda51ce2b446ba42d13964cf6f189c773b77c25e157bb9bf96eadcfb1c4"
+        },
+        {
+          "source": "prescriptions",
+          "rows_read": 5132,
+          "inserted": 5132,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:57:00",
+          "source_sha256": "aa69ee59cd39b85d7d0c91cbc5ee3ea927c2622f428d01de2ac3e63f1552bdb0"
+        },
+        {
+          "source": "pharmacy_dispensing",
+          "rows_read": 4128,
+          "inserted": 4128,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:57:00",
+          "source_sha256": "2f4a5eebb53b3b4da639dc436c74619da78f2b2d4a715ffcd58a7a626e26d696"
+        },
+        {
+          "source": "admissions_discharge",
+          "rows_read": 1084,
+          "inserted": 1084,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 01:02:00",
+          "source_sha256": "0480c22c5c87d96290e592977162ff31b45bf4667d1e3d7b3f0381f4e898edca"
+        },
+        {
+          "source": "bills",
+          "rows_read": 5139,
+          "inserted": 5139,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:52:00",
+          "source_sha256": "c71ed2cda1ec01c3bfb008fa4251446cec5310bde779226db9e87208a11d401c"
+        },
+        {
+          "source": "payments",
+          "rows_read": 5194,
+          "inserted": 5194,
+          "updated": 0,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:46:00",
+          "source_sha256": "84250e21d3c1d1b82d4c2e4653a5b52261111cc0360585cc4679a13341dc4921"
+        }
+      ],
+      "error": null,
+      "rows_read": 50832,
+      "inserted": 50832,
+      "updated": 0,
+      "duplicate": 0,
+      "stale": 0,
+      "rejected": 0
+    },
+    {
+      "batch_id": "m3_demo_incremental_e252afef32d3",
+      "label": "demo_incremental",
+      "mode": "INCREMENTAL",
+      "status": "SUCCESS",
+      "source_metrics": [
+        {
+          "source": "lab_orders",
+          "rows_read": 1,
+          "inserted": 0,
+          "updated": 1,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2027-01-01 05:55:00",
+          "source_sha256": "efb2fed41db51faa7e2b95a69a8f0f08171e57094d9715a84d48a4266aa95ef7"
+        },
+        {
+          "source": "bills",
+          "rows_read": 1,
+          "inserted": 0,
+          "updated": 1,
+          "duplicate": 0,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2027-01-01 05:52:00",
+          "source_sha256": "ec1d56d970e1a21b41f82945b6467ec50740324269cc9e02180db3dd50a31630"
+        }
+      ],
+      "error": null,
+      "rows_read": 2,
+      "inserted": 0,
+      "updated": 2,
+      "duplicate": 0,
+      "stale": 0,
+      "rejected": 0
+    },
+    {
+      "batch_id": "m3_demo_incremental_replay_7c64cb05db9a",
+      "label": "demo_incremental_replay",
+      "mode": "INCREMENTAL",
+      "status": "SUCCESS",
+      "source_metrics": [
+        {
+          "source": "lab_orders",
+          "rows_read": 1,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 1,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2027-01-01 05:55:00",
+          "source_sha256": "efb2fed41db51faa7e2b95a69a8f0f08171e57094d9715a84d48a4266aa95ef7"
+        },
+        {
+          "source": "bills",
+          "rows_read": 1,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 1,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2027-01-01 05:52:00",
+          "source_sha256": "ec1d56d970e1a21b41f82945b6467ec50740324269cc9e02180db3dd50a31630"
+        }
+      ],
+      "error": null,
+      "rows_read": 2,
+      "inserted": 0,
+      "updated": 0,
+      "duplicate": 2,
+      "stale": 0,
+      "rejected": 0
+    },
+    {
+      "batch_id": "m3_demo_payment_replay_88419978e2ed",
+      "label": "demo_payment_replay",
+      "mode": "INCREMENTAL",
+      "status": "SUCCESS",
+      "source_metrics": [
+        {
+          "source": "payments",
+          "rows_read": 5194,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 5194,
+          "stale": 0,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:46:00",
+          "source_sha256": "84250e21d3c1d1b82d4c2e4653a5b52261111cc0360585cc4679a13341dc4921"
+        }
+      ],
+      "error": null,
+      "rows_read": 5194,
+      "inserted": 0,
+      "updated": 0,
+      "duplicate": 5194,
+      "stale": 0,
+      "rejected": 0
+    },
+    {
+      "batch_id": "m3_demo_stale_replay_5f8e7107777e",
+      "label": "demo_stale_replay",
+      "mode": "INCREMENTAL",
+      "status": "SUCCESS",
+      "source_metrics": [
+        {
+          "source": "lab_orders",
+          "rows_read": 5141,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 5140,
+          "stale": 1,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:55:00",
+          "source_sha256": "2c7a6eda51ce2b446ba42d13964cf6f189c773b77c25e157bb9bf96eadcfb1c4"
+        },
+        {
+          "source": "bills",
+          "rows_read": 5139,
+          "inserted": 0,
+          "updated": 0,
+          "duplicate": 5138,
+          "stale": 1,
+          "rejected": 0,
+          "watermark": "2026-12-31 05:52:00",
+          "source_sha256": "c71ed2cda1ec01c3bfb008fa4251446cec5310bde779226db9e87208a11d401c"
+        }
+      ],
+      "error": null,
+      "rows_read": 10280,
+      "inserted": 0,
+      "updated": 0,
+      "duplicate": 10278,
+      "stale": 2,
+      "rejected": 0
+    }
+  ],
+  "demo_final": {
+    "table_counts": {
+      "Department": 18,
+      "Patient": 5222,
+      "Patient_Cross_Reference": 5335,
+      "Appointment": 8250,
+      "Visit": 6189,
+      "Lab_Order": 5141,
+      "Prescription": 5132,
+      "Pharmacy_Dispensing": 4128,
+      "Admission": 1084,
+      "Bill": 5139,
+      "Payment": 5194,
+      "Doctor": 60
+    },
+    "canonical_patients": 5162,
+    "unresolved_xref": 68,
+    "successful_payment_amount": "14168268.97",
+    "bill_net_total": "15208678.03"
+  },
+  "lab_before": {
+    "lab_order_id": "LAB000001",
+    "visit_id": "VIS005257",
+    "test_code": "LAB_LIPID",
+    "ordered_at": "2026-01-22 09:47:23",
+    "sample_collected_at": "2026-01-22 10:21:23",
+    "result_ready_at": "",
+    "lab_status": "PENDING",
+    "updated_at": "2026-01-22 10:51:23",
+    "dq_warnings": "PENDING_LAB_RESULT",
+    "record_classification": "ACCEPTED",
+    "batch_id": "BATCH_2026_12_30_M1_001"
+  },
+  "lab_after": {
+    "lab_order_id": "LAB000001",
+    "visit_id": "VIS005257",
+    "test_code": "LAB_LIPID",
+    "ordered_at": "2026-01-22 09:47:23",
+    "sample_collected_at": "2026-01-22 10:21:23",
+    "result_ready_at": "2026-01-22 12:21:23",
+    "lab_status": "COMPLETED",
+    "updated_at": "2027-01-01 05:55:00",
+    "dq_warnings": "",
+    "record_classification": "CORRECTED",
+    "batch_id": "BATCH_2026_12_30_M1_001"
+  },
+  "bill_before": {
+    "bill_id": "BILL000001",
+    "visit_id": "VIS003521",
+    "bill_date": "2026-07-01",
+    "consultation_charge": "2301.86",
+    "lab_charge": "0.00",
+    "pharmacy_charge": "2683.14",
+    "discount": "135.58",
+    "net_amount": "4849.42",
+    "bill_status": "PAID",
+    "updated_at": "2026-07-01 07:21:57",
+    "dq_warnings": "",
+    "record_classification": "ACCEPTED",
+    "batch_id": "BATCH_2026_12_30_M1_001"
+  },
+  "bill_after": {
+    "bill_id": "BILL000001",
+    "visit_id": "VIS003521",
+    "bill_date": "2026-07-01",
+    "consultation_charge": "2311.86",
+    "lab_charge": "0.00",
+    "pharmacy_charge": "2683.14",
+    "discount": "135.58",
+    "net_amount": "4859.42",
+    "bill_status": "REVISED",
+    "updated_at": "2027-01-01 05:52:00",
+    "dq_warnings": "",
+    "record_classification": "CORRECTED",
+    "batch_id": "BATCH_2026_12_30_M1_001"
+  },
+  "raw_and_member2_sql_unchanged": true,
+  "central_baseline_unchanged_by_drills": true,
+  "scope": "Actual MySQL warehouse, Team synthetic baseline; corrections tested only in isolated copy"
+}

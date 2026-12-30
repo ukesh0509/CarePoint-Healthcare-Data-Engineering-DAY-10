@@ -1,0 +1,147 @@
+{
+  "expected_counts": {
+    "Department": 18,
+    "Patient": 5222,
+    "Patient_Cross_Reference": 5335,
+    "Appointment": 8250,
+    "Visit": 6189,
+    "Lab_Order": 5141,
+    "Prescription": 5132,
+    "Pharmacy_Dispensing": 4128,
+    "Admission": 1084,
+    "Bill": 5139,
+    "Payment": 5194,
+    "Doctor": 60
+  },
+  "source_sha256": {
+    "data/cleaned/department_master.csv": "fb3400f03de51bccef1e3d9d2fd7a410cd5d2b79489cd3b2c6be6795f87e174f",
+    "data/cleaned/patient_master.csv": "23104b0b84cc6ea035bebb6058af11f059526c988a097fbe84092d11c0ef5c29",
+    "data/cleaned/patient_cross_reference.csv": "1b027b7f974424a7e4879ba544cd84cabe8fb22ddad1787a5a015cbf426686f4",
+    "data/cleaned/appointments.csv": "0676d7961353c80e125e9678ab1357c99d54956b2cdb4bb41637299a1b59fba7",
+    "data/cleaned/visits.csv": "c0fc500859fd2f712e657b2348c75e4361c5d691d6b7c04c5a90396e1cc7e141",
+    "data/cleaned/lab_orders.csv": "2c7a6eda51ce2b446ba42d13964cf6f189c773b77c25e157bb9bf96eadcfb1c4",
+    "data/cleaned/prescriptions.csv": "aa69ee59cd39b85d7d0c91cbc5ee3ea927c2622f428d01de2ac3e63f1552bdb0",
+    "data/cleaned/pharmacy_dispensing.csv": "2f4a5eebb53b3b4da639dc436c74619da78f2b2d4a715ffcd58a7a626e26d696",
+    "data/cleaned/admissions_discharge.csv": "0480c22c5c87d96290e592977162ff31b45bf4667d1e3d7b3f0381f4e898edca",
+    "data/cleaned/bills.csv": "c71ed2cda1ec01c3bfb008fa4251446cec5310bde779226db9e87208a11d401c",
+    "data/cleaned/payments.csv": "84250e21d3c1d1b82d4c2e4653a5b52261111cc0360585cc4679a13341dc4921",
+    "data/raw/admissions_discharge.csv": "4d2a11324962f8d2897946c9a1b9f170420f5e5e6289c31599c87426ee5c8288",
+    "data/raw/appointments.csv": "1e09d96e8b2679d1bc98ab29bef09903a840c4b9c14faa049252e29ce70e5f4e",
+    "data/raw/bills.csv": "11c1f60fbee6ee17215e72db3dffcc71a706bc04fa130accc1e1fb157852065b",
+    "data/raw/department_master.csv": "3983b9529b8f1291a80f879119c291c12168c6941e1d64a7b2b749bd71d2fb07",
+    "data/raw/lab_orders.csv": "c5d62bf8fabd408d6e5f2da3ed29cbd80962d18fa6dbd9f74e82a7ad5bf993ca",
+    "data/raw/patient_master.csv": "4040175d6e0f49b9ece59a58a5c5227ec755227df755d2b4427696fef4281fac",
+    "data/raw/payments.csv": "78e6da1623ede9939eead22ce7df6509a774afb17692260c41b2fb4e7add0631",
+    "data/raw/pharmacy_dispensing.csv": "ca285aa963082aa7fe5cd20b8aa54da2f8d5fd97e4b2bb5e18e75478a37c1d44",
+    "data/raw/prescriptions.csv": "b807abfc32d391981d0a8e2df350719710046953d1cac1c13ceb28dbe085fb17",
+    "data/raw/visits.csv": "13ff10e8225f24197c28c5e0d46384803a64bfeb37443d66d52e5ee3f364a584",
+    "reports/cleaning_summary.csv": "76d316aa31ddd0172db557cb88d2b729254660ae4731f8af39c4cec53f7a6613"
+  },
+  "ddl_sha256": {
+    "create_database.sql": "3332c86449fc4d75bfb99e5ae579c33a8c4272915562ea0f54277746affaa307",
+    "create_tables.sql": "6e98a5b7bad2badf0492c4addfcb7cc81686ca9ec3435bc34cff9dbb870db4da",
+    "create_constraints.sql": "c8e71c742519918f5f1d1b4b4a6c62ce36eea836adf33f0b428786f9c4592c9f",
+    "create_indexes.sql": "26f534879438741d36b0323e6ea04aabcfb133d0cedb69ddc6534d8b1eeb7cae",
+    "create_staging_tables.sql": "50ac72b000fdedd29921781beebe1a93da83ab376b861ea8819751a871e25287",
+    "load_staging_to_warehouse.sql": "48cb4dd5ec68c04f81f6acfe942ff8a65b4bf50958455283de93629a39ca5d58"
+  },
+  "preflight": {
+    "counts": {
+      "department_master": 18,
+      "patient_master": 5222,
+      "patient_cross_reference": 5335,
+      "appointments": 8250,
+      "visits": 6189,
+      "lab_orders": 5141,
+      "prescriptions": 5132,
+      "pharmacy_dispensing": 4128,
+      "admissions_discharge": 1084,
+      "bills": 5139,
+      "payments": 5194
+    },
+    "business_rows": 45497,
+    "stage_rows": 50832,
+    "unique_canonical_patients": 5162,
+    "xref_unresolved": 68,
+    "successful_payment_amount": "14168268.97",
+    "reference_checks": [
+      {
+        "source": "appointments",
+        "field": "patient_id",
+        "target": "patient_master",
+        "unmatched": 0
+      },
+      {
+        "source": "appointments",
+        "field": "department_id",
+        "target": "department_master",
+        "unmatched": 0
+      },
+      {
+        "source": "visits",
+        "field": "patient_id",
+        "target": "patient_master",
+        "unmatched": 0
+      },
+      {
+        "source": "visits",
+        "field": "department_id",
+        "target": "department_master",
+        "unmatched": 0
+      },
+      {
+        "source": "visits",
+        "field": "appointment_id",
+        "target": "appointments",
+        "unmatched": 0
+      },
+      {
+        "source": "lab_orders",
+        "field": "visit_id",
+        "target": "visits",
+        "unmatched": 0
+      },
+      {
+        "source": "prescriptions",
+        "field": "visit_id",
+        "target": "visits",
+        "unmatched": 0
+      },
+      {
+        "source": "pharmacy_dispensing",
+        "field": "prescription_id",
+        "target": "prescriptions",
+        "unmatched": 0
+      },
+      {
+        "source": "admissions_discharge",
+        "field": "patient_id",
+        "target": "patient_master",
+        "unmatched": 0
+      },
+      {
+        "source": "admissions_discharge",
+        "field": "visit_id",
+        "target": "visits",
+        "unmatched": 0
+      },
+      {
+        "source": "bills",
+        "field": "visit_id",
+        "target": "visits",
+        "unmatched": 0
+      },
+      {
+        "source": "payments",
+        "field": "bill_id",
+        "target": "bills",
+        "unmatched": 0
+      }
+    ],
+    "upstream_reconciliation": {
+      "raw_rows": 47790,
+      "cleaned_rows": 45497,
+      "excluded_rows": 2293
+    }
+  }
+}

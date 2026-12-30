@@ -1,0 +1,13 @@
+table,expected,actual,match
+Department,18,18,True
+Patient,5222,5222,True
+Patient_Cross_Reference,5335,5335,True
+Appointment,8250,8250,True
+Visit,6189,6189,True
+Lab_Order,5141,5141,True
+Prescription,5132,5132,True
+Pharmacy_Dispensing,4128,4128,True
+Admission,1084,1084,True
+Bill,5139,5139,True
+Payment,5194,5194,True
+Doctor,60,60,True

@@ -1,0 +1,14 @@
+test_conflicting_full (__main__.WarehouseAdapterTests.test_conflicting_full) ... ok
+test_decimal_comparison (__main__.WarehouseAdapterTests.test_decimal_comparison) ... ok
+test_equal_version_conflict (__main__.WarehouseAdapterTests.test_equal_version_conflict) ... ok
+test_incremental_newer (__main__.WarehouseAdapterTests.test_incremental_newer) ... ok
+test_new_full (__main__.WarehouseAdapterTests.test_new_full) ... ok
+test_payment_ref (__main__.WarehouseAdapterTests.test_payment_ref) ... ok
+test_replay_metadata (__main__.WarehouseAdapterTests.test_replay_metadata) ... ok
+test_stale (__main__.WarehouseAdapterTests.test_stale) ... ok
+test_tie_doctor (__main__.WarehouseAdapterTests.test_tie_doctor) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+OK
