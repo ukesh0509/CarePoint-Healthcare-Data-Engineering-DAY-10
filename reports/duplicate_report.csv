@@ -1,0 +1,12 @@
+dataset,business_key,row_count,exact_duplicate_rows,duplicate_business_key_rows,conflicting_business_key_rows,distinct_business_keys,null_primary_key_rows
+department_master,department_id,19,1,1,0,18,0
+patient_master,source_system+patient_id,5448,80,98,18,5335,15
+appointments,appointment_id,8540,90,125,35,8400,15
+visits,visit_id,6500,60,88,28,6400,12
+lab_orders,lab_order_id,5384,50,74,24,5300,10
+prescriptions,prescription_id,5389,55,79,24,5300,10
+pharmacy_dispensing,dispense_id,4375,45,65,20,4300,10
+bills,bill_id,5450,55,90,35,5350,10
+payments,payment_id,5450,65,90,25,5350,10
+payments (txn_ref),transaction_reference,5450,0,118,118,5332,0
+admissions_discharge,admission_id,1235,20,30,10,1200,5

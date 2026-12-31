@@ -1,0 +1,19 @@
+flowchart TD
+    IN["data/raw/patient_master.csv\n(source_system, patient_id, name_token, dob, gender_code, phone_token)"] --> NORM["Normalize Attributes In-Memory\nTrim/Upper IDs, ISO DOB, Gender Map"]
+    NORM --> NULLCHK{"source_patient_id\nis blank?"}
+    NULLCHK -- Yes --> EXC_NULL["UNRESOLVED\nRULE_NULL_SOURCE_ID\n-> identity_exceptions.csv"]
+    NULLCHK -- No --> GRP["Group by (source_system, source_patient_id)"]
+    GRP --> SAMECONF{"Conflicting core attrs\nunder same source key?"}
+    SAMECONF -- Yes --> EXC_SS["CONFLICT_UNRESOLVED\nRULE_SAME_SOURCE_ID_CONFLICT\n-> identity_exceptions.csv"]
+    SAMECONF -- No --> DEDUP["Consolidate exact dup rows\nRULE_EXACT_SOURCE_ID"]
+    DEDUP --> COLCHK{"Same patient_id reused across\nsource_systems with different attrs?"}
+    COLCHK -- Yes --> EXC_COL["CONFLICT_UNRESOLVED (Card 13)\nRULE_COLLISION_GUARD\nUnsafe merge BLOCKED"]
+    COLCHK -- No --> UNCPAIR{"Same (name_token, dob) but\nmissing/conflicting phone or gender?"}
+    UNCPAIR -- Yes --> EXC_UNC["Anchor kept valid; ambiguous\nsecondary -> UNRESOLVED\nRULE_UNCERTAIN_PARTIAL"]
+    UNCPAIR -- No --> EXACT4{"All 4 synthetic attrs match?\n(name_token, dob, gender, phone)"}
+    EXACT4 -- Yes --> MERGE["Assign SAME CPK######\nMATCHED_DUPLICATE | HIGH\nRULE_EXACT_4ATTR"]
+    EXACT4 -- No --> UNIQ["Assign DISTINCT CPK######\nPRIMARY_UNIQUE | RULE_UNIQUE_ENTITY\n(Name-only pairs kept SEPARATE)"]
+    MERGE & UNIQ --> XREF["patient_cross_reference.csv"]
+    EXC_NULL & EXC_SS & EXC_COL & EXC_UNC --> XREF
+    EXC_NULL & EXC_SS & EXC_COL & EXC_UNC --> EXC["identity_exceptions.csv"]
+    MERGE & UNIQ & EXC_COL & EXC_UNC --> MR["identity_match_report.csv\n& identity_resolution_summary.csv"]

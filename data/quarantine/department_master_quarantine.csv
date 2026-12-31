@@ -1,0 +1,2 @@
+source_dataset,raw_row_num,original_source_id,record_classification,rejection_reason,validation_rule,batch_id,processing_timestamp,raw_payload_json
+department_master,20,DEP001,REJECTED,Exact duplicate department row,RULE_EXACT_DUP,BATCH_2026_12_30_M1_001,2026-12-30 18:21:49,"{""department_id"": ""DEP001"", ""department_name"": ""General Medicine OPD"", ""department_type"": ""OPD"", ""active_flag"": ""yes""}"

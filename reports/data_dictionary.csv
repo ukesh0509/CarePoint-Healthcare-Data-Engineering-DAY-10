@@ -1,0 +1,80 @@
+dataset,target_table,column_name,data_type,nullable,key_type,business_grain,description,validation_rule
+department_master,dim_department,department_id,VARCHAR(20) PK,NO,PK,One row per hospital department (department_id),Hospital department unique identifier,Trim/uppercase
+department_master,dim_department,department_name,VARCHAR(120) NOT NULL,NO,,One row per hospital department (department_id),Display name of hospital department,Trim
+department_master,dim_department,department_type,VARCHAR(30) NOT NULL,NO,,One row per hospital department (department_id),"OPD, IPD, EMERGENCY, DIAGNOSTICS, PHARMACY, or BILLING",Uppercase
+department_master,dim_department,active_flag,CHAR(1) NOT NULL,NO,,One row per hospital department (department_id),Department operational status (Y/N),Map synonyms to Y/N
+patient_master,dim_patient / patient_xref,patient_id,VARCHAR(20) NOT NULL,NO,PK,"One row per source patient registration (source_system, patient_id)",Source-system synthetic patient identifier,Trim/uppercase/remove hyphen
+patient_master,dim_patient / patient_xref,source_system,VARCHAR(20) NOT NULL,NO,BK,"One row per source patient registration (source_system, patient_id)",Originating hospital source application,Trim/uppercase
+patient_master,dim_patient / patient_xref,name_token,VARCHAR(40) NOT NULL,NO,,"One row per source patient registration (source_system, patient_id)",Synthetic non-PII patient name token,Trim/uppercase
+patient_master,dim_patient / patient_xref,dob,DATE NULL,YES,,"One row per source patient registration (source_system, patient_id)",Synthetic date of birth,ISO YYYY-MM-DD
+patient_master,dim_patient / patient_xref,gender_code,CHAR(1) NULL,YES,,"One row per source patient registration (source_system, patient_id)",Standardized gender code (M/F/O/U),Map synonyms
+patient_master,dim_patient / patient_xref,phone_token,VARCHAR(40) NULL,YES,,"One row per source patient registration (source_system, patient_id)",Synthetic non-PII phone token,Trim/uppercase
+patient_master,dim_patient / patient_xref,city,VARCHAR(60) NULL,YES,,"One row per source patient registration (source_system, patient_id)",Patient city label,Title case/trim
+patient_master,dim_patient / patient_xref,registration_date,DATE NOT NULL,NO,,"One row per source patient registration (source_system, patient_id)",Initial registration date,ISO YYYY-MM-DD
+patient_master,dim_patient / patient_xref,updated_at,DATETIME NOT NULL,NO,,"One row per source patient registration (source_system, patient_id)",Last record update timestamp (watermark),YYYY-MM-DD HH:MM:SS
+appointments,fact_appointment,appointment_id,VARCHAR(20) PK,NO,PK,One row per scheduled appointment booking (appointment_id),Unique appointment booking ID,Trim/uppercase
+appointments,fact_appointment,patient_id,VARCHAR(20) FK,NO,FK,One row per scheduled appointment booking (appointment_id),Referenced source patient ID,Validate against patient_master
+appointments,fact_appointment,department_id,VARCHAR(20) FK,NO,FK,One row per scheduled appointment booking (appointment_id),Referenced department ID,Validate against department_master
+appointments,fact_appointment,doctor_id,VARCHAR(20) FK,NO,FK,One row per scheduled appointment booking (appointment_id),Assigned doctor synthetic identifier,Trim/uppercase
+appointments,fact_appointment,appointment_datetime,DATETIME NOT NULL,NO,,One row per scheduled appointment booking (appointment_id),Scheduled appointment date and time,YYYY-MM-DD HH:MM:SS
+appointments,fact_appointment,status,VARCHAR(20) NOT NULL,NO,,One row per scheduled appointment booking (appointment_id),Canonical appointment status,Map status variants
+appointments,fact_appointment,source_system,VARCHAR(20) NOT NULL,NO,,One row per scheduled appointment booking (appointment_id),Originating booking system,Uppercase
+appointments,fact_appointment,updated_at,DATETIME NOT NULL,NO,,One row per scheduled appointment booking (appointment_id),Last update timestamp (watermark),YYYY-MM-DD HH:MM:SS
+visits,fact_visit,visit_id,VARCHAR(20) PK,NO,PK,One row per patient clinical visit/encounter (visit_id),Unique clinical encounter/visit ID,Trim/uppercase
+visits,fact_visit,appointment_id,VARCHAR(20) FK NULL,YES,FK,One row per patient clinical visit/encounter (visit_id),Optional linked appointment ID (blank for walk-ins),Validate if populated
+visits,fact_visit,patient_id,VARCHAR(20) FK,NO,FK,One row per patient clinical visit/encounter (visit_id),Referenced source patient ID,Validate against patient_master
+visits,fact_visit,department_id,VARCHAR(20) FK,NO,FK,One row per patient clinical visit/encounter (visit_id),Referenced department ID,Validate against department_master
+visits,fact_visit,checkin_time,DATETIME NOT NULL,NO,,One row per patient clinical visit/encounter (visit_id),Patient check-in timestamp,YYYY-MM-DD HH:MM:SS
+visits,fact_visit,consultation_start,DATETIME NULL,YES,,One row per patient clinical visit/encounter (visit_id),Consultation start timestamp,Must be >= checkin_time
+visits,fact_visit,consultation_end,DATETIME NULL,YES,,One row per patient clinical visit/encounter (visit_id),Consultation completion timestamp,Must be >= consultation_start
+visits,fact_visit,visit_status,VARCHAR(20) NOT NULL,NO,,One row per patient clinical visit/encounter (visit_id),Canonical visit status,Map status variants
+visits,fact_visit,source_system,VARCHAR(20) NOT NULL,NO,,One row per patient clinical visit/encounter (visit_id),Originating encounter system,Uppercase
+visits,fact_visit,updated_at,DATETIME NOT NULL,NO,,One row per patient clinical visit/encounter (visit_id),Last update timestamp (watermark),YYYY-MM-DD HH:MM:SS
+lab_orders,fact_lab_order,lab_order_id,VARCHAR(20) PK,NO,PK,One row per diagnostic laboratory test order (lab_order_id),Unique lab test order ID,Trim/uppercase
+lab_orders,fact_lab_order,visit_id,VARCHAR(20) FK,NO,FK,One row per diagnostic laboratory test order (lab_order_id),Referenced clinical visit ID,Validate against visits
+lab_orders,fact_lab_order,test_code,VARCHAR(20) NOT NULL,NO,,One row per diagnostic laboratory test order (lab_order_id),Diagnostic test code,Uppercase
+lab_orders,fact_lab_order,ordered_at,DATETIME NOT NULL,NO,,One row per diagnostic laboratory test order (lab_order_id),Timestamp test was ordered,YYYY-MM-DD HH:MM:SS
+lab_orders,fact_lab_order,sample_collected_at,DATETIME NULL,YES,,One row per diagnostic laboratory test order (lab_order_id),Timestamp sample collected,Must be >= ordered_at
+lab_orders,fact_lab_order,result_ready_at,DATETIME NULL,YES,,One row per diagnostic laboratory test order (lab_order_id),Timestamp lab result finalized,Must be >= sample_collected_at
+lab_orders,fact_lab_order,lab_status,VARCHAR(20) NOT NULL,NO,,One row per diagnostic laboratory test order (lab_order_id),Canonical lab order status,Map status variants
+lab_orders,fact_lab_order,updated_at,DATETIME NOT NULL,NO,,One row per diagnostic laboratory test order (lab_order_id),Last update timestamp (watermark),YYYY-MM-DD HH:MM:SS
+prescriptions,fact_prescription,prescription_id,VARCHAR(20) PK,NO,PK,One row per prescribed medication line item (prescription_id),Unique prescription ID,Trim/uppercase
+prescriptions,fact_prescription,visit_id,VARCHAR(20) FK,NO,FK,One row per prescribed medication line item (prescription_id),Referenced clinical visit ID,Validate against visits
+prescriptions,fact_prescription,medicine_code,VARCHAR(20) NOT NULL,NO,,One row per prescribed medication line item (prescription_id),Formulary synthetic medicine code,Validate in vocabulary
+prescriptions,fact_prescription,prescribed_quantity,INT NOT NULL,NO,,One row per prescribed medication line item (prescription_id),Quantity prescribed (units),Positive integer <= max threshold
+prescriptions,fact_prescription,prescribed_at,DATETIME NOT NULL,NO,,One row per prescribed medication line item (prescription_id),Timestamp prescribed,YYYY-MM-DD HH:MM:SS
+prescriptions,fact_prescription,prescription_status,VARCHAR(25) NOT NULL,NO,,One row per prescribed medication line item (prescription_id),Canonical prescription status,Map status variants
+prescriptions,fact_prescription,updated_at,DATETIME NOT NULL,NO,,One row per prescribed medication line item (prescription_id),Last update timestamp (watermark),YYYY-MM-DD HH:MM:SS
+pharmacy_dispensing,fact_pharmacy_dispensing,dispense_id,VARCHAR(20) PK,NO,PK,One row per pharmacy dispensing transaction (dispense_id),Unique dispensing record ID,Trim/uppercase
+pharmacy_dispensing,fact_pharmacy_dispensing,prescription_id,VARCHAR(20) FK,NO,FK,One row per pharmacy dispensing transaction (dispense_id),Referenced prescription ID,Validate against prescriptions
+pharmacy_dispensing,fact_pharmacy_dispensing,medicine_code,VARCHAR(20) NOT NULL,NO,,One row per pharmacy dispensing transaction (dispense_id),Dispensed medicine code,Must match prescription medicine_code
+pharmacy_dispensing,fact_pharmacy_dispensing,dispensed_quantity,INT NOT NULL,NO,,One row per pharmacy dispensing transaction (dispense_id),Quantity dispensed (units),Positive integer; compare to prescribed
+pharmacy_dispensing,fact_pharmacy_dispensing,dispensed_at,DATETIME NOT NULL,NO,,One row per pharmacy dispensing transaction (dispense_id),Timestamp dispensed,YYYY-MM-DD HH:MM:SS
+pharmacy_dispensing,fact_pharmacy_dispensing,dispense_status,VARCHAR(20) NOT NULL,NO,,One row per pharmacy dispensing transaction (dispense_id),Canonical dispense status,Map status variants
+pharmacy_dispensing,fact_pharmacy_dispensing,updated_at,DATETIME NOT NULL,NO,,One row per pharmacy dispensing transaction (dispense_id),Last update timestamp (watermark),YYYY-MM-DD HH:MM:SS
+bills,fact_bill,bill_id,VARCHAR(20) PK,NO,PK,One row per visit billing header (bill_id),Unique billing header ID,Trim/uppercase
+bills,fact_bill,visit_id,VARCHAR(20) FK,NO,FK,One row per visit billing header (bill_id),Referenced clinical visit ID,Validate against visits
+bills,fact_bill,bill_date,DATE NOT NULL,NO,,One row per visit billing header (bill_id),Invoice generation date,ISO YYYY-MM-DD
+bills,fact_bill,consultation_charge,"DECIMAL(12,2) NOT NULL",NO,,One row per visit billing header (bill_id),Consultation fee charge,Numeric >= 0
+bills,fact_bill,lab_charge,"DECIMAL(12,2) NOT NULL",NO,,One row per visit billing header (bill_id),Laboratory charge,Numeric >= 0
+bills,fact_bill,pharmacy_charge,"DECIMAL(12,2) NOT NULL",NO,,One row per visit billing header (bill_id),Pharmacy charge,Numeric >= 0
+bills,fact_bill,discount,"DECIMAL(12,2) NOT NULL",NO,,One row per visit billing header (bill_id),Applied discount amount,0 <= discount <= gross
+bills,fact_bill,net_amount,"DECIMAL(12,2) NOT NULL",NO,,One row per visit billing header (bill_id),Net bill payable amount,Must equal gross - discount
+bills,fact_bill,bill_status,VARCHAR(20) NOT NULL,NO,,One row per visit billing header (bill_id),Canonical bill status,Map status variants
+bills,fact_bill,updated_at,DATETIME NOT NULL,NO,,One row per visit billing header (bill_id),Last update timestamp (watermark),YYYY-MM-DD HH:MM:SS
+payments,fact_payment,payment_id,VARCHAR(20) PK,NO,PK,One row per payment transaction attempt/settlement (payment_id),Unique payment record ID,Trim/uppercase
+payments,fact_payment,bill_id,VARCHAR(20) FK,NO,FK,One row per payment transaction attempt/settlement (payment_id),Referenced bill ID,Validate against bills
+payments,fact_payment,payment_datetime,DATETIME NOT NULL,NO,,One row per payment transaction attempt/settlement (payment_id),Payment transaction timestamp,YYYY-MM-DD HH:MM:SS
+payments,fact_payment,amount,"DECIMAL(12,2) NOT NULL",NO,,One row per payment transaction attempt/settlement (payment_id),Payment amount,Numeric > 0
+payments,fact_payment,payment_mode,VARCHAR(20) NOT NULL,NO,,One row per payment transaction attempt/settlement (payment_id),Normalized payment mode,Map mode variants
+payments,fact_payment,payment_status,VARCHAR(20) NOT NULL,NO,,One row per payment transaction attempt/settlement (payment_id),Canonical payment status,Map status variants
+payments,fact_payment,transaction_reference,VARCHAR(30) UNIQUE,NO,,One row per payment transaction attempt/settlement (payment_id),External gateway synthetic reference,Unique check
+payments,fact_payment,updated_at,DATETIME NOT NULL,NO,,One row per payment transaction attempt/settlement (payment_id),Last update timestamp (watermark),YYYY-MM-DD HH:MM:SS
+admissions_discharge,fact_admission,admission_id,VARCHAR(20) PK,NO,PK,One row per inpatient admission/discharge episode (admission_id),Unique inpatient admission ID,Trim/uppercase
+admissions_discharge,fact_admission,patient_id,VARCHAR(20) FK,NO,FK,One row per inpatient admission/discharge episode (admission_id),Referenced source patient ID,Validate against patient_master
+admissions_discharge,fact_admission,visit_id,VARCHAR(20) FK,NO,FK,One row per inpatient admission/discharge episode (admission_id),Referenced clinical visit ID,Validate against visits
+admissions_discharge,fact_admission,ward_id,VARCHAR(20) NOT NULL,NO,,One row per inpatient admission/discharge episode (admission_id),Hospital ward identifier,Uppercase
+admissions_discharge,fact_admission,admitted_at,DATETIME NOT NULL,NO,,One row per inpatient admission/discharge episode (admission_id),Inpatient admission timestamp,YYYY-MM-DD HH:MM:SS
+admissions_discharge,fact_admission,discharged_at,DATETIME NULL,YES,,One row per inpatient admission/discharge episode (admission_id),Inpatient discharge timestamp,Must be >= admitted_at
+admissions_discharge,fact_admission,discharge_status,VARCHAR(20) NOT NULL,NO,,One row per inpatient admission/discharge episode (admission_id),Canonical discharge status,Map status variants
+admissions_discharge,fact_admission,updated_at,DATETIME NOT NULL,NO,,One row per inpatient admission/discharge episode (admission_id),Last update timestamp (watermark),YYYY-MM-DD HH:MM:SS

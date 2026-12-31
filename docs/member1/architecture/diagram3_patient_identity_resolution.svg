@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="760" viewBox="0 0 1320 760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="1320" height="760" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1320" height="74" fill="#0F2A44"/>
+  <text x="34" y="34" fill="#FFFFFF" font-size="22" font-weight="700">Diagram 3 — Patient Identity Resolution Architecture</text>
+  <text x="34" y="57" fill="#BAE6FD" font-size="13">Deterministic Synthetic-Attribute MDM Engine (src/patient_identity.py)  |  Name-Only Guard &amp; Incident Card 13 Collision Protection</text>
+
+  <g filter="url(#shadow)">
+    <rect x="46" y="106" width="360" height="76" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="46" y="106" width="360" height="28" rx="8" fill="#0F2A44"/>
+    <rect x="46" y="124" width="360" height="10" fill="#0F2A44"/>
+    <text x="226.0" y="125" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Input: data/raw/patient_master.csv</text>
+    <text x="226.0" y="154" text-anchor="middle" fill="#334155" font-size="11">source_system, patient_id, name_token,</text>
+    <text x="226.0" y="170" text-anchor="middle" fill="#334155" font-size="11">dob, gender_code, phone_token (read-only)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="46" y="208" width="360" height="76" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="46" y="208" width="360" height="28" rx="8" fill="#0369A1"/>
+    <rect x="46" y="226" width="360" height="10" fill="#0369A1"/>
+    <text x="226.0" y="227" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Step 1: In-Memory Normalisation</text>
+    <text x="226.0" y="256" text-anchor="middle" fill="#334155" font-size="11">Trim/upper IDs &amp; tokens, ISO DOB YYYY-MM-DD,</text>
+    <text x="226.0" y="272" text-anchor="middle" fill="#334155" font-size="11">map gender synonyms (M/F/O/U); raw untouched</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="46" y="310" width="360" height="74" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+    <text x="226.0" y="334" text-anchor="middle" fill="#92400E" font-size="13" font-weight="700">Step 2: Null Source ID Check</text>
+    <text x="226.0" y="354" text-anchor="middle" fill="#334155" font-size="11">Is source_patient_id blank/null?</text>
+    <text x="226.0" y="370" text-anchor="middle" fill="#334155" font-size="11">Non-null proceeds to (source_system, id) grouping</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="46" y="410" width="360" height="76" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="46" y="410" width="360" height="28" rx="8" fill="#0F766E"/>
+    <rect x="46" y="428" width="360" height="10" fill="#0F766E"/>
+    <text x="226.0" y="429" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Step 3: Same-Source Grouping &amp; Dedup</text>
+    <text x="226.0" y="458" text-anchor="middle" fill="#334155" font-size="11">Group by (source_system, source_patient_id)</text>
+    <text x="226.0" y="474" text-anchor="middle" fill="#334155" font-size="11">Consolidate exact dups; block attribute conflicts</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="46" y="512" width="360" height="82" rx="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.8"/>
+    <text x="226.0" y="536" text-anchor="middle" fill="#991B1B" font-size="13" font-weight="700">Step 4: Cross-System ID Collision Guard</text>
+    <text x="226.0" y="556" text-anchor="middle" fill="#334155" font-size="11">Incident Card 13: Same patient_id reused across</text>
+    <text x="226.0" y="572" text-anchor="middle" fill="#334155" font-size="11">source_systems with conflicting attributes?</text>
+    <text x="226.0" y="588" text-anchor="middle" fill="#334155" font-size="11">Unsafe auto-merge strictly BLOCKED</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="494" y="106" width="390" height="118" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+    <rect x="494" y="106" width="390" height="28" rx="8" fill="#7C3AED"/>
+    <rect x="494" y="124" width="390" height="10" fill="#7C3AED"/>
+    <text x="689.0" y="125" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Step 5: Uncertain Partial Match Check</text>
+    <text x="689.0" y="154" text-anchor="middle" fill="#334155" font-size="10.8">Same (name_token, dob) across records, BUT</text>
+    <text x="689.0" y="170" text-anchor="middle" fill="#334155" font-size="10.8">missing or conflicting phone_token / gender_code</text>
+    <text x="689.0" y="186" text-anchor="middle" fill="#334155" font-size="10.8">• Complete anchor retained as valid primary</text>
+    <text x="689.0" y="202" text-anchor="middle" fill="#334155" font-size="10.8">• Ambiguous secondary held UNRESOLVED</text>
+    <text x="689.0" y="218" text-anchor="middle" fill="#334155" font-size="10.8">Rule: RULE_UNCERTAIN_PARTIAL</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="494" y="260" width="390" height="118" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+    <rect x="494" y="260" width="390" height="28" rx="8" fill="#15803D"/>
+    <rect x="494" y="278" width="390" height="10" fill="#15803D"/>
+    <text x="689.0" y="279" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Step 6A: Exact 4-Attribute Match</text>
+    <text x="689.0" y="308" text-anchor="middle" fill="#334155" font-size="10.8">Matches ALL 4 non-null synthetic attributes:</text>
+    <text x="689.0" y="324" text-anchor="middle" fill="#334155" font-size="10.8">(name_token, dob, gender_code, phone_token)</text>
+    <text x="689.0" y="340" text-anchor="middle" fill="#334155" font-size="10.8">• Assigns SHARED CPK###### canonical key</text>
+    <text x="689.0" y="356" text-anchor="middle" fill="#334155" font-size="10.8">• Status: MATCHED_DUPLICATE | Confidence: HIGH</text>
+    <text x="689.0" y="372" text-anchor="middle" fill="#334155" font-size="10.8">Rule: RULE_EXACT_4ATTR</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="494" y="414" width="390" height="126" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+    <rect x="494" y="414" width="390" height="28" rx="8" fill="#0284C7"/>
+    <rect x="494" y="432" width="390" height="10" fill="#0284C7"/>
+    <text x="689.0" y="433" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Step 6B: Unique Entity / Name-Only Guard</text>
+    <text x="689.0" y="462" text-anchor="middle" fill="#334155" font-size="10.5">Single synthetic person OR name_token-only pair</text>
+    <text x="689.0" y="478" text-anchor="middle" fill="#334155" font-size="10.5">with different dob, gender_code &amp; phone_token</text>
+    <text x="689.0" y="494" text-anchor="middle" fill="#334155" font-size="10.5">• Rule 1: NEVER merge based on name alone!</text>
+    <text x="689.0" y="510" text-anchor="middle" fill="#334155" font-size="10.5">• Assigns DISTINCT CPK###### keys</text>
+    <text x="689.0" y="526" text-anchor="middle" fill="#334155" font-size="10.5">Rule: RULE_UNIQUE_ENTITY / RULE_NAME_ONLY_NO_MERGE</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="494" y="568" width="390" height="104" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+    <rect x="494" y="568" width="390" height="28" rx="8" fill="#B91C1C"/>
+    <rect x="494" y="586" width="390" height="10" fill="#B91C1C"/>
+    <text x="689.0" y="587" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Blocked / Exception Classifications</text>
+    <text x="689.0" y="616" text-anchor="middle" fill="#334155" font-size="10.5">• RULE_NULL_SOURCE_ID  →  UNRESOLVED</text>
+    <text x="689.0" y="632" text-anchor="middle" fill="#334155" font-size="10.5">• RULE_SAME_SOURCE_ID_CONFLICT  →  CONFLICT_UNRESOLVED</text>
+    <text x="689.0" y="648" text-anchor="middle" fill="#334155" font-size="10.5">• RULE_COLLISION_GUARD  →  CONFLICT_UNRESOLVED</text>
+    <text x="689.0" y="664" text-anchor="middle" fill="#334155" font-size="10.5">• canonical_patient_key left BLANK (no unsafe key)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="964" y="136" width="314" height="160" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="964" y="136" width="314" height="28" rx="8" fill="#0F766E"/>
+    <rect x="964" y="154" width="314" height="10" fill="#0F766E"/>
+    <text x="1121.0" y="155" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">patient_cross_reference.csv</text>
+    <text x="1121.0" y="184" text-anchor="middle" fill="#334155" font-size="10.8">Saved in data/cleaned/ &amp; reports/</text>
+    <text x="1121.0" y="200" text-anchor="middle" fill="#334155" font-size="10.8">• source_system</text>
+    <text x="1121.0" y="216" text-anchor="middle" fill="#334155" font-size="10.8">• source_patient_id</text>
+    <text x="1121.0" y="232" text-anchor="middle" fill="#334155" font-size="10.8">• canonical_patient_key (CPK######)</text>
+    <text x="1121.0" y="248" text-anchor="middle" fill="#334155" font-size="10.8">• match_status  |  match_rule</text>
+    <text x="1121.0" y="264" text-anchor="middle" fill="#334155" font-size="10.8">• confidence_level  |  exception_reason</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="964" y="336" width="314" height="136" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="964" y="336" width="314" height="28" rx="8" fill="#B91C1C"/>
+    <rect x="964" y="354" width="314" height="10" fill="#B91C1C"/>
+    <text x="1121.0" y="355" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">identity_exceptions.csv</text>
+    <text x="1121.0" y="384" text-anchor="middle" fill="#334155" font-size="10.8">Manual Stewardship Review Queue</text>
+    <text x="1121.0" y="400" text-anchor="middle" fill="#334155" font-size="10.8">• IDENTITY_COLLISION (Card 13)</text>
+    <text x="1121.0" y="416" text-anchor="middle" fill="#334155" font-size="10.8">• UNCERTAIN_PARTIAL_MATCH</text>
+    <text x="1121.0" y="432" text-anchor="middle" fill="#334155" font-size="10.8">• SAME_SOURCE_ID_CONFLICT</text>
+    <text x="1121.0" y="448" text-anchor="middle" fill="#334155" font-size="10.8">• NULL_SOURCE_PATIENT_ID</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="964" y="512" width="314" height="138" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="964" y="512" width="314" height="28" rx="8" fill="#0F2A44"/>
+    <rect x="964" y="530" width="314" height="10" fill="#0F2A44"/>
+    <text x="1121.0" y="531" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Match &amp; Summary Reports</text>
+    <text x="1121.0" y="560" text-anchor="middle" fill="#334155" font-size="10.8">• identity_match_report.csv</text>
+    <text x="1121.0" y="576" text-anchor="middle" fill="#334155" font-size="10.8">  (merged, dup, name-only separate,</text>
+    <text x="1121.0" y="592" text-anchor="middle" fill="#334155" font-size="10.8">   uncertain, collision decisions)</text>
+    <text x="1121.0" y="608" text-anchor="middle" fill="#334155" font-size="10.8">• identity_resolution_summary.csv</text>
+    <text x="1121.0" y="624" text-anchor="middle" fill="#334155" font-size="10.8">  (batch-level MDM KPI counts)</text>
+  </g>
+  <line x1="226" y1="182" x2="226" y2="208" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="226" y1="284" x2="226" y2="310" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="226" y1="384" x2="226" y2="410" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="226" y1="486" x2="226" y2="512" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="406,347 450,347 450,620 494,620" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <polyline points="406,448 450,448 450,620 494,620" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <polyline points="406,553 450,553 450,620 494,620" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <polyline points="406,540 434,540 434,165 494,165" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <polyline points="434,319 494,319" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="434,473 494,473" fill="none" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="884,165 924,165 924,216 964,216" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="884,195 936,195 936,385 964,385" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <polyline points="884,319 924,319 924,216 964,216" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="884,473 924,473 924,216 964,216" fill="none" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="884,492 946,492 946,581 964,581" fill="none" stroke="#0F2A44" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="884,620 936,620 936,425 964,425" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <polyline points="884,638 964,638" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <rect x="46" y="648" width="400" height="58" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <text x="64" y="672" fill="#92400E" font-size="11.5" font-weight="700">KEY GUARANTEE: Deterministic Key Stability</text>
+  <text x="64" y="692" fill="#78350F" font-size="10.5">Entities sorted by (patient_id, source_system) before assigning CPK######.</text>
+  <text x="1292" y="746" text-anchor="end" fill="#64748B" font-size="10.5">Source: src/patient_identity.py  |  Editable Mermaid: diagram3_patient_identity_resolution.mmd</text>
+</svg>

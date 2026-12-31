@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="680" viewBox="0 0 1320 680" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="1320" height="680" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1320" height="74" fill="#0F2A44"/>
+  <text x="34" y="34" fill="#FFFFFF" font-size="22" font-weight="700">Diagram 4 — Data Quality &amp; Quarantine Workflow</text>
+  <text x="34" y="57" fill="#BAE6FD" font-size="13">Sequential Gatekeeping Validation Rules, Quarantine Audit Fields &amp; Reconciliation Scorecard (src/cleaning.py)</text>
+
+  <g filter="url(#shadow)">
+    <rect x="36" y="126" width="180" height="126" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="36" y="126" width="180" height="28" rx="8" fill="#0F2A44"/>
+    <rect x="36" y="144" width="180" height="10" fill="#0F2A44"/>
+    <text x="126.0" y="145" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Incoming Records</text>
+    <text x="126.0" y="174" text-anchor="middle" fill="#334155" font-size="10.8">10 Raw CSV Datasets</text>
+    <text x="126.0" y="190" text-anchor="middle" fill="#334155" font-size="10.8">Preserved verbatim</text>
+    <text x="126.0" y="206" text-anchor="middle" fill="#334155" font-size="10.8">with original row #</text>
+    <text x="126.0" y="222" text-anchor="middle" fill="#334155" font-size="10.8">and raw JSON copy</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="262" y="126" width="224" height="126" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="262" y="126" width="224" height="28" rx="8" fill="#B91C1C"/>
+    <rect x="262" y="144" width="224" height="10" fill="#B91C1C"/>
+    <text x="374.0" y="145" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Gate 1: PK &amp; Dups</text>
+    <text x="374.0" y="174" text-anchor="middle" fill="#334155" font-size="10.8">• RULE_NULL_PK</text>
+    <text x="374.0" y="190" text-anchor="middle" fill="#334155" font-size="10.8">• RULE_EXACT_DUP</text>
+    <text x="374.0" y="206" text-anchor="middle" fill="#334155" font-size="10.8">• RULE_SUPERSEDED_</text>
+    <text x="374.0" y="222" text-anchor="middle" fill="#334155" font-size="10.8">  BILL_REVISION (18)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="532" y="126" width="232" height="126" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="532" y="126" width="232" height="28" rx="8" fill="#7C3AED"/>
+    <rect x="532" y="144" width="232" height="10" fill="#7C3AED"/>
+    <text x="648.0" y="145" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Gate 2: Identity MDM</text>
+    <text x="648.0" y="174" text-anchor="middle" fill="#334155" font-size="10.8">• RULE_COLLISION_GUARD</text>
+    <text x="648.0" y="190" text-anchor="middle" fill="#334155" font-size="10.8">• RULE_SAME_SOURCE_</text>
+    <text x="648.0" y="206" text-anchor="middle" fill="#334155" font-size="10.8">  ID_CONFLICT</text>
+    <text x="648.0" y="222" text-anchor="middle" fill="#334155" font-size="10.8">• RULE_UNCERTAIN_PARTIAL</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="810" y="126" width="240" height="126" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="810" y="126" width="240" height="28" rx="8" fill="#D97706"/>
+    <rect x="810" y="144" width="240" height="10" fill="#D97706"/>
+    <text x="930.0" y="145" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Gate 3: Critical DQ</text>
+    <text x="930.0" y="174" text-anchor="middle" fill="#334155" font-size="10.6">• FK checks (Pat/Dep/Vis/Rx)</text>
+    <text x="930.0" y="190" text-anchor="middle" fill="#334155" font-size="10.6">• Chronology (Card 19)</text>
+    <text x="930.0" y="206" text-anchor="middle" fill="#334155" font-size="10.6">• Med Mismatch (Card 16)</text>
+    <text x="930.0" y="222" text-anchor="middle" fill="#334155" font-size="10.6">• Bill Total / Amt / Status</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1096" y="126" width="186" height="126" rx="8" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.8"/>
+    <rect x="1096" y="126" width="186" height="28" rx="8" fill="#0284C7"/>
+    <rect x="1096" y="144" width="186" height="10" fill="#0284C7"/>
+    <text x="1189.0" y="145" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Gate 4: Norm?</text>
+    <text x="1189.0" y="174" text-anchor="middle" fill="#334155" font-size="10.8">Was any ID, date,</text>
+    <text x="1189.0" y="190" text-anchor="middle" fill="#334155" font-size="10.8">status, gender, mode</text>
+    <text x="1189.0" y="206" text-anchor="middle" fill="#334155" font-size="10.8">or revised bill</text>
+    <text x="1189.0" y="222" text-anchor="middle" fill="#334155" font-size="10.8">standardised?</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="262" y="336" width="224" height="108" rx="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.8"/>
+    <rect x="262" y="336" width="224" height="28" rx="8" fill="#B91C1C"/>
+    <rect x="262" y="354" width="224" height="10" fill="#B91C1C"/>
+    <text x="374.0" y="355" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">REJECTED</text>
+    <text x="374.0" y="384" text-anchor="middle" fill="#334155" font-size="10.8">Null PKs, exact dup rows,</text>
+    <text x="374.0" y="400" text-anchor="middle" fill="#334155" font-size="10.8">superseded bill revisions</text>
+    <text x="374.0" y="416" text-anchor="middle" fill="#334155" font-size="10.8">Saved to data/quarantine/</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="532" y="336" width="232" height="108" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+    <rect x="532" y="336" width="232" height="28" rx="8" fill="#7C3AED"/>
+    <rect x="532" y="354" width="232" height="10" fill="#7C3AED"/>
+    <text x="648.0" y="355" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">UNRESOLVED</text>
+    <text x="648.0" y="384" text-anchor="middle" fill="#334155" font-size="10.6">Identity collisions &amp;</text>
+    <text x="648.0" y="400" text-anchor="middle" fill="#334155" font-size="10.6">uncertain partial matches</text>
+    <text x="648.0" y="416" text-anchor="middle" fill="#334155" font-size="10.6">Quarantine + identity_exceptions</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="810" y="336" width="240" height="108" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+    <rect x="810" y="336" width="240" height="28" rx="8" fill="#D97706"/>
+    <rect x="810" y="354" width="240" height="10" fill="#D97706"/>
+    <text x="930.0" y="355" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">QUARANTINED</text>
+    <text x="930.0" y="384" text-anchor="middle" fill="#334155" font-size="10.8">Failed critical/FK/financial</text>
+    <text x="930.0" y="400" text-anchor="middle" fill="#334155" font-size="10.8">or chronology rule</text>
+    <text x="930.0" y="416" text-anchor="middle" fill="#334155" font-size="10.8">Saved to data/quarantine/</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1096" y="312" width="186" height="68" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+    <rect x="1096" y="312" width="186" height="28" rx="8" fill="#0284C7"/>
+    <rect x="1096" y="330" width="186" height="10" fill="#0284C7"/>
+    <text x="1189.0" y="331" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">CORRECTED</text>
+    <text x="1189.0" y="360" text-anchor="middle" fill="#334155" font-size="10.5">Standardised &amp; valid</text>
+    <text x="1189.0" y="376" text-anchor="middle" fill="#334155" font-size="10.5">→ data/cleaned/</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1096" y="396" width="186" height="68" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+    <rect x="1096" y="396" width="186" height="28" rx="8" fill="#15803D"/>
+    <rect x="1096" y="414" width="186" height="10" fill="#15803D"/>
+    <text x="1189.0" y="415" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">ACCEPTED</text>
+    <text x="1189.0" y="444" text-anchor="middle" fill="#334155" font-size="10.5">Clean as-received</text>
+    <text x="1189.0" y="460" text-anchor="middle" fill="#334155" font-size="10.5">→ data/cleaned/</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="36" y="514" width="420" height="118" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+    <rect x="36" y="514" width="420" height="28" rx="8" fill="#991B1B"/>
+    <rect x="36" y="532" width="420" height="10" fill="#991B1B"/>
+    <text x="246.0" y="533" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Required Quarantine Metadata Fields</text>
+    <text x="246.0" y="562" text-anchor="middle" fill="#334155" font-size="10.5">Every excluded record retains full auditability:</text>
+    <text x="246.0" y="578" text-anchor="middle" fill="#334155" font-size="10.5">source_dataset  •  original_source_id  •  raw_row_num</text>
+    <text x="246.0" y="594" text-anchor="middle" fill="#334155" font-size="10.5">record_classification  •  rejection_reason  •  validation_rule</text>
+    <text x="246.0" y="610" text-anchor="middle" fill="#334155" font-size="10.5">batch_id  •  processing_timestamp  •  raw_payload_json</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="486" y="514" width="388" height="118" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+    <rect x="486" y="514" width="388" height="28" rx="8" fill="#B45309"/>
+    <rect x="486" y="532" width="388" height="10" fill="#B45309"/>
+    <text x="680.0" y="533" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Overlapping Warning Flags (Non-Blocking)</text>
+    <text x="680.0" y="562" text-anchor="middle" fill="#334155" font-size="10.5">Tracked separately in dq_warnings &amp; scorecard:</text>
+    <text x="680.0" y="578" text-anchor="middle" fill="#334155" font-size="10.5">• LATE_ARRIVAL  •  LATE_LAB_RESULT (&gt;24h SLA)</text>
+    <text x="680.0" y="594" text-anchor="middle" fill="#334155" font-size="10.5">• PARTIAL_DISPENSING  •  EXCESS_DISPENSING</text>
+    <text x="680.0" y="610" text-anchor="middle" fill="#334155" font-size="10.5">• INACTIVE_DEPARTMENT_REF  •  MISSING_OPTIONAL_*</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="904" y="514" width="378" height="118" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+    <rect x="904" y="514" width="378" height="28" rx="8" fill="#0F766E"/>
+    <rect x="904" y="532" width="378" height="10" fill="#0F766E"/>
+    <text x="1093.0" y="533" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Batch Reconciliation Scorecard</text>
+    <text x="1093.0" y="562" text-anchor="middle" fill="#334155" font-size="10.8">reports/cleaning_summary.csv</text>
+    <text x="1093.0" y="578" text-anchor="middle" fill="#334155" font-size="10.8">reports/validation_scorecard.csv</text>
+    <text x="1093.0" y="594" text-anchor="middle" fill="#334155" font-size="10.8">Accepted + Corrected + Quarantined</text>
+    <text x="1093.0" y="610" text-anchor="middle" fill="#334155" font-size="10.8">+ Unresolved + Rejected == Total Input (100%)</text>
+  </g>
+  <line x1="216" y1="189" x2="262" y2="189" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="486" y1="189" x2="532" y2="189" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="487" y="164" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="0.8"/>
+  <text x="509" y="176" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">PASS</text>
+  <line x1="764" y1="189" x2="810" y2="189" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="765" y="164" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="0.8"/>
+  <text x="787" y="176" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">PASS</text>
+  <line x1="1050" y1="189" x2="1096" y2="189" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1051" y="164" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="0.8"/>
+  <text x="1073" y="176" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">PASS</text>
+  <line x1="374" y1="252" x2="374" y2="336" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <rect x="352" y="283" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#B91C1C" stroke-width="0.8"/>
+  <text x="374" y="295" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="700">FAIL</text>
+  <line x1="648" y1="252" x2="648" y2="336" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="626" y="283" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="0.8"/>
+  <text x="648" y="295" text-anchor="middle" fill="#7C3AED" font-size="10" font-weight="700">FLAG</text>
+  <line x1="930" y1="252" x2="930" y2="336" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <rect x="908" y="283" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="0.8"/>
+  <text x="930" y="295" text-anchor="middle" fill="#D97706" font-size="10" font-weight="700">FAIL</text>
+  <polyline points="1189,252 1189,312" fill="none" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="1096,232 1076,232 1076,430 1096,430" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1152" y="294" fill="#0284C7" font-size="10" font-weight="700">YES</text>
+  <rect x="1062" y="366" width="26" height="16" rx="3" fill="#F8FAFC"/>
+  <text x="1075" y="378" text-anchor="middle" fill="#15803D" font-size="10" font-weight="700">NO</text>
+  <polyline points="374,444 374,480 246,480 246,514" fill="none" stroke="#991B1B" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <polyline points="648,444 648,480 246,480 246,514" fill="none" stroke="#991B1B" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <polyline points="930,444 930,480 246,480 246,514" fill="none" stroke="#991B1B" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <polyline points="1189,464 1189,488 1093,488 1093,514" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <polyline points="1189,464 1189,488 680,488 680,514" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowAmber)"/>
+  <line x1="874" y1="573" x2="904" y2="573" stroke="#0F766E" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowTeal)"/>
+  <text x="1292" y="666" text-anchor="end" fill="#64748B" font-size="10.5">Source: src/cleaning.py  |  Editable Mermaid: diagram4_data_quality_quarantine_workflow.mmd</text>
+</svg>

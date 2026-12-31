@@ -1,0 +1,151 @@
+erDiagram
+    Department ||--o{ Doctor : "primary_department"
+    Department ||--o{ Appointment : "hosts"
+    Department ||--o{ Visit : "treats"
+    Patient ||--o{ Appointment : "books"
+    Patient ||--o{ Visit : "attends"
+    Patient ||--o{ Admission : "admitted_for"
+    Patient ||--|| Patient_Cross_Reference : "resolved_via"
+    Doctor ||--o{ Appointment : "assigned_to"
+    Appointment ||--o| Visit : "converts_to"
+    Visit ||--o{ Lab_Order : "orders"
+    Visit ||--o{ Prescription : "prescribes"
+    Visit ||--o{ Admission : "leads_to"
+    Visit ||--o{ Bill : "billed_as"
+    Prescription ||--o{ Pharmacy_Dispensing : "dispensed_as"
+    Bill ||--o{ Payment : "settled_by"
+
+    Department {
+        BIGINT department_sk PK
+        VARCHAR department_id UK
+        VARCHAR department_name
+        VARCHAR department_type
+        CHAR active_flag
+    }
+
+    Doctor {
+        BIGINT doctor_sk PK
+        VARCHAR doctor_id UK
+        VARCHAR doctor_name_token
+        VARCHAR primary_department_id FK
+        CHAR active_flag
+    }
+
+    Patient {
+        BIGINT patient_sk PK
+        VARCHAR patient_id UK
+        VARCHAR source_system
+        VARCHAR canonical_patient_key
+        VARCHAR name_token
+        DATE dob
+        CHAR gender_code
+        DATE registration_date
+        DATETIME updated_at
+    }
+
+    Patient_Cross_Reference {
+        BIGINT xref_sk PK
+        VARCHAR source_system
+        VARCHAR source_patient_id
+        VARCHAR canonical_patient_key
+        VARCHAR match_status
+        VARCHAR match_rule
+    }
+
+    Appointment {
+        BIGINT appointment_sk PK
+        VARCHAR appointment_id UK
+        VARCHAR patient_id FK
+        VARCHAR department_id FK
+        VARCHAR doctor_id FK
+        DATETIME appointment_datetime
+        VARCHAR status
+        DATETIME updated_at
+    }
+
+    Visit {
+        BIGINT visit_sk PK
+        VARCHAR visit_id UK
+        VARCHAR appointment_id FK
+        VARCHAR patient_id FK
+        VARCHAR department_id FK
+        DATETIME checkin_time
+        DATETIME consultation_start
+        DATETIME consultation_end
+        VARCHAR visit_status
+        DATETIME updated_at
+    }
+
+    Lab_Order {
+        BIGINT lab_order_sk PK
+        VARCHAR lab_order_id UK
+        VARCHAR visit_id FK
+        VARCHAR test_code
+        DATETIME ordered_at
+        DATETIME sample_collected_at
+        DATETIME result_ready_at
+        VARCHAR lab_status
+    }
+
+    Prescription {
+        BIGINT prescription_sk PK
+        VARCHAR prescription_id UK
+        VARCHAR visit_id FK
+        VARCHAR medicine_code
+        INT prescribed_quantity
+        DATETIME prescribed_at
+        VARCHAR prescription_status
+    }
+
+    Pharmacy_Dispensing {
+        BIGINT dispense_sk PK
+        VARCHAR dispense_id UK
+        VARCHAR prescription_id FK
+        VARCHAR medicine_code
+        INT dispensed_quantity
+        DATETIME dispensed_at
+        VARCHAR dispense_status
+    }
+
+    Admission {
+        BIGINT admission_sk PK
+        VARCHAR admission_id UK
+        VARCHAR patient_id FK
+        VARCHAR visit_id FK
+        VARCHAR ward_id
+        DATETIME admitted_at
+        DATETIME discharged_at
+        VARCHAR discharge_status
+    }
+
+    Bill {
+        BIGINT bill_sk PK
+        VARCHAR bill_id UK
+        VARCHAR visit_id FK
+        DATE bill_date
+        DECIMAL net_amount
+        VARCHAR bill_status
+    }
+
+    Payment {
+        BIGINT payment_sk PK
+        VARCHAR payment_id UK
+        VARCHAR bill_id FK
+        DATETIME payment_datetime
+        DECIMAL amount
+        VARCHAR payment_mode
+        VARCHAR payment_status
+        VARCHAR transaction_reference UK
+    }
+
+    ETL_Run_Control {
+        BIGINT run_id PK
+        VARCHAR batch_id
+        VARCHAR source_name
+        VARCHAR load_mode
+        VARCHAR status
+        INT rows_read
+        INT inserted
+        INT updated
+        INT rejected
+    }

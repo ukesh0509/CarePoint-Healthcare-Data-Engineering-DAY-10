@@ -1,0 +1,14 @@
+CarePoint Day 10 - Member 1 Dataset Generation Evidence
+Seed: 20261210 | Batch: BATCH_2026_12_30_M1_001
+
+        dataset_name  row_count  column_count                                                      business_grain
+   department_master         19             4                     One row per hospital department (department_id)
+      patient_master       5448             9 One row per source patient registration (source_system, patient_id)
+        appointments       8540             8          One row per scheduled appointment booking (appointment_id)
+              visits       6500            10             One row per patient clinical visit/encounter (visit_id)
+          lab_orders       5384             8         One row per diagnostic laboratory test order (lab_order_id)
+       prescriptions       5389             7       One row per prescribed medication line item (prescription_id)
+ pharmacy_dispensing       4375             7           One row per pharmacy dispensing transaction (dispense_id)
+               bills       5450            10                          One row per visit billing header (bill_id)
+            payments       5450             8     One row per payment transaction attempt/settlement (payment_id)
+admissions_discharge       1235             8    One row per inpatient admission/discharge episode (admission_id)

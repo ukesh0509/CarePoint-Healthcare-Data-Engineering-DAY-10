@@ -1,0 +1,15 @@
+test_equal_version_conflict (__main__.Member3Tests.test_equal_version_conflict) ... ok
+test_insert (__main__.Member3Tests.test_insert) ... ok
+test_late_new_key (__main__.Member3Tests.test_late_new_key) ... ok
+test_metadata_not_business_change (__main__.Member3Tests.test_metadata_not_business_change) ... ok
+test_newer (__main__.Member3Tests.test_newer) ... ok
+test_null_key (__main__.Member3Tests.test_null_key) ... ok
+test_replay (__main__.Member3Tests.test_replay) ... ok
+test_secondary_conflict (__main__.Member3Tests.test_secondary_conflict) ... ok
+test_stale (__main__.Member3Tests.test_stale) ... ok
+test_unversioned_conflict (__main__.Member3Tests.test_unversioned_conflict) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
