@@ -1,0 +1,11 @@
+metric_name,metric_count
+appointments_without_visits,206
+visits_without_bills,0
+missing_lab_results,0
+prescriptions_without_dispensing,0
+admissions_without_discharge,0
+failed_or_other_payments,0
+invalid_payment_amounts,0
+invalid_payment_references,0
+orphan_payments,0
+duplicate_transaction_references,0

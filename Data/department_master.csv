@@ -1,0 +1,8 @@
+department_id,department_name,department_type,active_flag
+1,General Medicine,OPD,1
+2,Cardiology,OPD,1
+3,Orthopedics,OPD,1
+4,Pediatrics,OPD,1
+5,Emergency,Emergency,1
+6,Laboratory,Diagnostic,1
+7,Inpatient Medicine,IPD,1

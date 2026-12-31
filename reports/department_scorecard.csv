@@ -1,0 +1,8 @@
+department_name,appointments,completed_visits,average_waiting_minutes,average_consultation_minutes,laboratory_orders,pending_laboratory_results,average_lab_turnaround_minutes,net_revenue,discounts,successful_collections
+Cardiology,189,156,26.04,29.6,143,0.0,162.14,485430.0,5550.0,485430.0
+Emergency,195,147,28.3,27.99,152,0.0,161.86,441900.0,5400.0,441900.0
+General Medicine,187,145,26.88,30.26,157,0.0,161.68,458640.0,4500.0,458640.0
+Inpatient Medicine,0,0,,,0,0.0,,0.0,0.0,0.0
+Laboratory,0,0,,,0,0.0,,0.0,0.0,0.0
+Orthopedics,196,163,26.8,29.26,176,0.0,162.47,489050.0,6500.0,489050.0
+Pediatrics,228,178,27.4,29.84,168,0.0,160.6,536860.0,6850.0,536860.0
